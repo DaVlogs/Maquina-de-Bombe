@@ -1,0 +1,30 @@
+[project]
+name = "bombe-mtm"
+version = "0.1.0"
+description = "Máquina de Turing Multicinta que reproduce los principios de la Máquina Bombe con Enigma abstracta"
+requires-python = ">=3.11"
+dependencies = [
+    "jsonschema>=4.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+    "black>=24.0.0",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
