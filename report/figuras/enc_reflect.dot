@@ -1,0 +1,25 @@
+digraph "enc_reflect" {
+  rankdir=LR; node [shape=circle, fontsize=10]; edge [fontsize=8];
+  __start [shape=point]; __start -> "enc_reflect_q0";
+  "enc_reflect_q0" [shape=circle];
+  "enc_reflect_fin" [shape=doublecircle];
+  "enc_reflect_ir_1" [shape=circle];
+  "enc_reflect_ir_2" [shape=circle];
+  "enc_reflect_ir_3" [shape=circle];
+  "enc_reflect_ir_4" [shape=circle];
+  "enc_reflect_enref" [shape=circle];
+  "enc_reflect_vuelta" [shape=circle];
+  "enc_reflect_reg_1" [shape=circle];
+  "enc_reflect_reg_2" [shape=circle];
+  "enc_reflect_reg_3" [shape=circle];
+  "enc_reflect_q0" -> "enc_reflect_ir_1" [label="1:*/*,R"];
+  "enc_reflect_ir_1" -> "enc_reflect_ir_2" [label="1:*/*,R"];
+  "enc_reflect_ir_2" -> "enc_reflect_ir_3" [label="1:*/*,R"];
+  "enc_reflect_ir_3" -> "enc_reflect_ir_4" [label="1:*/*,R"];
+  "enc_reflect_ir_4" -> "enc_reflect_enref" [label="1:*/*,R"];
+  "enc_reflect_enref" -> "enc_reflect_vuelta" [label="1:B/*,L 3:A/Y,S\n1:B/*,L 3:B/R,S\n1:B/*,L 3:C/U,S\n(+49 reglas)"];
+  "enc_reflect_vuelta" -> "enc_reflect_reg_1" [label="1:*/*,L"];
+  "enc_reflect_reg_1" -> "enc_reflect_reg_2" [label="1:*/*,L"];
+  "enc_reflect_reg_2" -> "enc_reflect_reg_3" [label="1:*/*,L"];
+  "enc_reflect_reg_3" -> "enc_reflect_fin" [label="1:*/*,L"];
+}

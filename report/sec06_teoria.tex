@@ -1,0 +1,179 @@
+\section{Justificación teórica}\label{sec:teoria}
+
+\subsection{El lenguaje que decide la Bombe-MTM}
+
+Sea $\kappa_0$ una configuración bien formada. Para el nivel M, $K(\kappa_0)$ es el conjunto de
+configuraciones que coinciden con $\kappa_0$ salvo en las posiciones, desde las de $\kappa_0$ hasta $ZZZ$ en
+orden lexicográfico (con $\kappa_0$ en $AAA$, $|K|=26^3$). Con la opción de órdenes, $K$ incluye además los
+órdenes siguientes. Siempre $K(\kappa_0)$ es finito y su orden de enumeración está fijo (el del odómetro).
+
+\begin{definicion}
+\[
+\Lb=\bigl\{\,\kappa_0\#c\#w \;:\; c,w\in\{A..Z\}^+,\ \exists\,\kappa\in K(\kappa_0),\ \exists\,i,\
+E_\kappa(c)[i..i+|w|-1]=w\,\bigr\}.
+\]
+\end{definicion}
+
+Es la definición A.2 del Workpath con la configuración inicial como parte de la entrada. La máquina solo
+prueba alineaciones permitidas por la máscara de poda, pero eso no cambia el lenguaje:
+
+\begin{lema}\label{lem:poda}
+Si $E_\kappa(c)[i..i+|w|-1]=w$ entonces la alineación $i$ es permitida ($c_{i+j}\ne w_j$ para todo $j$).
+\end{lema}
+\begin{proof}
+$w_j=E_{i+j+1}(c_{i+j})\ne c_{i+j}$ por el teorema~\ref{teo:nofijo}.
+\end{proof}
+
+\begin{teorema}[Corrección y paro]\label{teo:correcta}
+La Bombe-MTM $M_B$ se detiene en toda entrada y $L(M_B)=\Lb$.
+\end{teorema}
+\begin{proof}[Esquema de prueba]
+Se demuestra por fases, con un invariante para cada una (la sección~\ref{sec:cintas} describe las fases).
+\begin{enumerate}[nosep]
+\item \cod{ctl\_load} recorre $x$ de izquierda a derecha una vez, con cinco contadores de \# en el estado.
+  Si la entrada está mal formada, no hay transición y rechaza; si no, deja T1~$=\vdash\kappa_0\dashv$,
+  T2~$=\vdash c\dashv$ y T4~$=\vdash w\dashv$. Rechaza si $w$ es vacía.
+\item \cod{bmb\_prune} escribe en T5 un símbolo por alineación $i\in[0,|c|-|w|]$: \ding{51} si y solo si
+  la alineación es permitida. Cada vuelta avanza el inicio de la alineación una celda, así que termina.
+\item \emph{Invariante del ciclo.} Al empezar la iteración $j$, T1 contiene la $j$-ésima configuración
+  $\kappa_j$ de $K(\kappa_0)$, todos los cabezales están en su celda $\vdash$ y no se ha encontrado ninguna
+  coincidencia en $\kappa_0,\dots,\kappa_{j-1}$.
+\item \cod{bmb\_decrypt}: por construcción de cada subrutina (cada regla implementa una entrada de la tabla
+  de $\pi_d$, $\rho$, $U$, $S$ o del avance), una ejecución de \cod{enc\_letter} con T1~$=\kappa$ en el
+  estado $\sigma_t$ escribe $E_{t+1}(c_{t+1})$ en T3 y deja $\sigma_{t+1}$ en T1. Por inducción sobre $t$,
+  al terminar T3~$=\vdash E_\kappa(c)\dashv$. \cod{bmb\_restore} devuelve las posiciones iniciales.
+\item \cod{bmb\_crib} recorre las alineaciones permitidas en orden creciente y acepta en la primera $i$ con
+  $E_\kappa(c)[i..]=w$. Por el lema~\ref{lem:poda} no descarta ninguna alineación que pudiera coincidir.
+\item \cod{bmb\_odometer} es el sucesor en el orden de $K(\kappa_0)$, o detecta que no hay sucesor.
+\end{enumerate}
+Cada fase termina, porque todos sus ciclos avanzan sobre regiones finitas o sobre contadores acotados, y el
+ciclo principal se ejecuta a lo sumo $|K(\kappa_0)|<\infty$ veces. Por lo tanto $M_B$ se detiene. Acepta si
+y solo si alguna $\kappa\in K$ produce el crib en alguna alineación, es decir, si $x\in\Lb$.
+
+Además de este argumento, la corrección se comprobó de forma empírica: las subrutinas se probaron de forma
+exhaustiva y la máquina completa, por co-simulación contra la referencia (sección~\ref{sec:pruebas}).
+\end{proof}
+
+\begin{corolario}\label{cor:recursivo}
+$\Lb$ es recursivo (decidible); en consecuencia es recursivamente enumerable y de tipo~0 en la jerarquía de
+Chomsky.
+\end{corolario}
+\begin{proof}
+$M_B$ decide $\Lb$. Todo lenguaje decidible es reconocible: la misma máquina lo reconoce. Los lenguajes
+reconocibles por MT son exactamente los generados por gramáticas sin restricciones, es decir, de
+tipo~0~\cite{hmu}.
+\end{proof}
+
+\subsection{Tiempo y espacio}
+
+Sean $n=|x|$, $P$ el número de cables y $A\le|c|$ el número de alineaciones permitidas. Para cada
+configuración, el descifrado cuesta $|c|\cdot(\alpha+\beta P)$ pasos, con $\alpha=\PasosLetraFus$ medido
+sin plugboard, y la comparación cuesta $O(A\cdot|w|)$ en el peor caso. El resto (guardar, restaurar, el
+odómetro) cuesta $O(|c|)$. Así
+\[
+T_{M_B}(n)=O\bigl(|K|\cdot(|c|(\alpha+\beta P)+A\,|w|)\bigr)=O(|K|\cdot n^2).
+\]
+Cada cinta está acotada linealmente: $|T1|\le|\kappa_0|+2$, $|T2|\le n+2$, $|T3|\le|c|+2$, $|T4|\le|w|+2$ y
+$|T5|\le 15+(|c|-|w|+1)+2+(|\kappa_0|+4)$ en el modo normal (un solo registro). Por lo tanto
+$S_{M_B}(n)=O(n)$. Los valores medidos (tabla~\ref{tab:nivelm}) lo confirman: en el caso de aceptación, las
+celdas por cinta son \CeldasAcc.
+
+\subsection{La jerarquía de Chomsky con más precisión: tipo~1}\label{sec:tipo1}
+
+\begin{teorema}
+$\Lb$ es sensible al contexto (tipo~1).
+\end{teorema}
+\begin{proof}[Esquema de prueba]
+$M_B$ usa espacio $O(n)$ en sus cinco cintas. La simulación con pistas de la
+sección~\ref{sec:multi} convierte una MTM en una MT de una cinta que usa tantas celdas como la cinta más
+larga, así que conserva el espacio lineal. Por el teorema de compresión lineal del espacio, que empaqueta
+un número constante de celdas en cada símbolo, el espacio se reduce a las celdas de la entrada: se obtiene
+un autómata linealmente acotado (LBA) determinista. Kuroda~\cite{kuroda} demostró que los lenguajes
+aceptados por LBA son exactamente los sensibles al contexto. Por lo tanto
+$\Lb\in\mathrm{DSPACE}(n)\subseteq\mathrm{NSPACE}(n)=\mathrm{CSL}$, que está contenido en los lenguajes de
+tipo~0.
+\end{proof}
+
+No afirmamos que $\Lb$ no sea libre de contexto o regular, porque no lo hemos demostrado. Sí observamos
+que la parte criptográfica es ``fácil'' para la jerarquía: con $\kappa$ fija, $E_\kappa$ es un transductor
+finito (observación~\ref{obs:transductor}). Lo que exige más que un autómata de pila es comparar el crib
+con un fragmento de la salida, igual que en el lenguaje $\{u\#u\}$.
+
+\subsection{Equivalencia multicinta y una cinta}\label{sec:multi}
+
+\begin{teorema}[Sipser~\cite{sipser}, Teorema~3.13 y Corolario~3.15; HMU~\cite{hmu}]\label{teo:multi}
+Para toda MTM de $k$ cintas que trabaja en tiempo $t(n)\ge n$ existe una MT de una cinta equivalente que
+trabaja en tiempo $O(t(n)^2)$.
+\end{teorema}
+\begin{proof}[Esquema de prueba (construcción con $2k$ pistas)]
+Cada celda de la única cinta guarda una tupla $(a_1,\dots,a_k,\text{marcas})$: $a_i$ es el símbolo de la
+cinta $i$ en esa posición y las marcas dicen qué cabezales virtuales están ahí. La cinta empieza con $\rhd$
+y termina con $\lhd$. Cada paso de la MTM se simula en tres partes. (1)~Un barrido a la derecha reúne en el
+estado los $k$ símbolos marcados; como son $k$ símbolos de un alfabeto finito, caben en un estado. (2)~En
+$\lhd$ se aplica $\delta$. (3)~Un barrido a la izquierda escribe y mueve las marcas. Si un cabezal sale del
+área usada, la cinta se extiende: hacia la derecha cuesta $O(1)$; hacia la izquierda hay que desplazar todo
+el contenido, con costo $O(s)$. Tras $t$ pasos ninguna cinta tiene más de $t+n$ celdas usadas, así que cada
+paso simulado cuesta $O(t+n)$ y el total es $O(t\,(t+n))=O(t^2)$ cuando $t\ge n$.
+\end{proof}
+
+La construcción está implementada en \cod{engine/multi2single.py}. Su $\delta_1$ se define de forma
+constructiva y se evalúa bajo demanda, porque el alfabeto de cinta
+$\Gamma_1=\{\rhd,\lhd,\sqcup\}\cup(\Gamma^5\times 2^5)$ tiene $64^5\cdot2^5\approx3.4\times10^{10}$ símbolos.
+En todos los casos probados produce exactamente la misma salida que la MTM (tabla~\ref{tab:una}). Las
+mediciones muestran la cota más fina $O(t\cdot s)$, con $s$ el espacio usado:
+\begin{itemize}[nosep]
+\item En $\{w\#w\}$, $t_k$ es lineal y el cociente $t_1/t_k$ crece linealmente con $n$ (de 10.7 a 262.7).
+  Al duplicar $n$, $t_1$ se multiplica por $\approx4$: crecimiento cuadrático.
+\item En el descifrado, el espacio está acotado por la longitud de T1 y el cociente se mantiene en
+  $\approx35$--39.
+\end{itemize}
+
+\subsection{Determinismo y no determinismo}
+
+Una MT no determinista $N$ decide $\Lb$ de forma natural. En una rama escribe en T1 una $\kappa\in K$ y una
+alineación $i$; son $|K|\cdot A$ ramas. Luego verifica en tiempo $O(|c|(\alpha+\beta P)+|w|)$. Toda MT no
+determinista tiene una determinista equivalente que recorre su árbol de cómputo (Sipser~\cite{sipser},
+Teorema~3.16), en el peor caso con costo exponencial en la profundidad de las elecciones. La Bombe-MTM es
+precisamente esa simulación determinista, especializada: en lugar de recorrer el árbol en anchura, enumera
+$K$ en el orden del odómetro y reutiliza el descifrado para todas las alineaciones de una misma $\kappa$.
+
+\subsection{Complejidad: lo que significa ``difícil'' aquí}\label{sec:complejidad}
+
+El enunciado describe la búsqueda de clave como ``recursivamente enumerable pero no decidible en tiempo
+polinomial''. La frase mezcla dos ejes distintos y la precisamos así:
+
+\begin{enumerate}[nosep]
+\item \textbf{Computabilidad.} Con $K$ finito, $\Lb$ es \emph{recursivo}, no solo recursivamente
+  enumerable (corolario~\ref{cor:recursivo}): la máquina siempre se detiene. No hay ningún problema de
+  indecidibilidad.
+\item \textbf{Complejidad con parámetros fijos.} Si $K$ está fijo (tres rotores de 26 letras), $|K|$ es una
+  constante y el tiempo es $O(|K|\,n^2)$: \emph{polinomial} en el tamaño de la entrada, con una constante
+  enorme. Para el nivel M medimos \PasosConfRej pasos por configuración (\VelNivelM pasos/s). Recorrer
+  con la MTM las 1,054,560 configuraciones del nivel F requeriría unos $\EstimFPasos$ pasos, unas
+  \EstimFHoras~horas. Esta cifra es una \textbf{estimación} por extrapolación, no una medición.
+\item \textbf{Complejidad con parámetros crecientes.} La dificultad real aparece al generalizar.
+  Consideremos ENIGMA-CRIB$_r$: la entrada incluye $r$ rotores (sus cableados), el cifrado y el crib, y la
+  pregunta es si existen posiciones iniciales que produzcan el crib. El espacio tiene $26^r$ posiciones,
+  exponencial en $r$, así que la búsqueda exhaustiva tarda $2^{\Theta(r)}\cdot\mathrm{poly}(n)$. El problema
+  está en \textbf{NP}: un certificado es la tupla de posiciones más la alineación, de tamaño $O(r\log26+\log n)$,
+  y verificarlo es simular la Enigma, en tiempo $O(r\cdot|c|+|w|)$. Lo mismo vale si el plugboard es
+  desconocido: el certificado incluye los pares.
+\item \textbf{Lo que no afirmamos.} No afirmamos que el problema sea NP-completo ni que no exista un
+  algoritmo polinomial: no conocemos una demostración de ninguna de las dos cosas.
+\end{enumerate}
+
+\paragraph{Compatibilidad con el enunciado.} La lectura correcta de lo que pide el profesor es: ``la
+búsqueda de clave es un problema decidible (en particular, recursivamente enumerable y de tipo~0); el método
+de la Bombe es exhaustivo y su costo crece exponencialmente con los parámetros de la configuración''. Todo
+lo que el enunciado quiere ilustrar (la Bombe cae dentro del modelo de Turing, la búsqueda es costosa) se
+mantiene; solo se corrige el uso del término ``decidible''.
+
+\subsection{Tesis de Church-Turing y ``la Bombe es Turing-equivalente''}\label{sec:church}
+
+La Bombe física es un dispositivo discreto y finito: un número finito de tambores con un número finito de
+posiciones, relés y cables. Por la tesis de Church-Turing, lo que computa es computable por una MT, y este
+proyecto lo muestra de forma constructiva al exhibir la MTM. Conviene precisar el término: la Bombe
+\emph{no} es Turing-equivalente en el sentido fuerte de tener la potencia de una MT universal. Es una
+máquina de propósito específico, con memoria finita, que no puede simular cualquier MT. La afirmación
+correcta es que \emph{su cómputo se puede simular con una MTM} (y, por el teorema~\ref{teo:multi}, con una
+MT de una cinta).

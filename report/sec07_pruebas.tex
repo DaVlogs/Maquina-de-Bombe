@@ -1,0 +1,104 @@
+\section{Pruebas, resultados y análisis de eficiencia}\label{sec:pruebas}
+
+Todas las cifras de esta sección se midieron en \Sistema\ con Python~\PyVersion. El script
+\cod{report/gen\_tables.py} las copia de \cod{results/*.json}; ninguna se escribió a mano.
+
+\subsection{Estrategia de pruebas}
+
+La única referencia (oráculo) es \cod{enigma/enigma\_ref.py}. Antes de usarla, la validamos contra fuentes
+externas: los vectores del Anexo~B, una implementación independiente (py-enigma~\cite{pyenigma}) y un mensaje
+histórico real. Después, todo lo demás se valida contra ella.
+
+\begin{table}[H]\centering\small
+\caption{Capas de prueba (\cod{pytest}). Resultado: \PruebasNormales pruebas normales con
+\PruebasNormalesFallas fallas (\PruebasNormalesSeg~s) y \PruebasLentas pruebas largas con
+\PruebasLentasFallas fallas (\PruebasLentasSeg~s).}\label{tab:capas}
+\begin{tabular}{p{2.6cm}p{12.4cm}}
+\toprule
+Capa & Qué verifica\\\midrule
+Contrato & Esquema válido; símbolos del esquema $=\Gamma$; toda máquina \cod{.mtm.json} del repositorio valida
+contra el esquema y el motor (determinismo exacto); formato de T1 de ida y vuelta.\\
+Vectores & \cod{AAAAA}$\to$\cod{BDZGO}; doble paso \cod{ADU}$\to$\cod{ADV}$\to$\cod{AEW}$\to$\cod{BFX};
+casos de borde de muescas; mensaje de la Operación Barbarossa (1941, parte~1), descifrado correctamente
+(transcripción de F.~Weierud y G.~Sullivan~\cite{cryptocellar}).\\
+Propiedades & 1,000 configuraciones y textos aleatorios (0--13 cables): $D(E(x))=x$ y $E(x)_i\ne x_i$.
+Además, cada $E_t$ es una involución sin puntos fijos sobre las 26 letras (200 configuraciones $\times$ 30
+instantes) y el periodo de posiciones es 16,900.\\
+Diferencial & 1,000 configuraciones contra py-enigma, más las posiciones tras 1,000 pulsaciones en los 60
+órdenes.\\
+Motor & Ejemplo $\{w\#w\}$: acepta, rechaza, $T(n)=3|w|+4$ exacto; \cod{max\_steps}; cinta infinita a la
+izquierda; no determinismo detectado con y sin comodines; composición y colisiones; trazas.\\
+Unitarias \cod{enc\_*} & Exhaustivas: \cod{enc\_shift} ($26^3$ entradas $\times$ 6 máquinas, con tiempo
+constante), \cod{enc\_perm}, \cod{enc\_reflect}, \cod{enc\_step} (17,576 posiciones $\times$ 3 órdenes).
+Aleatorias: \cod{enc\_rotor} y \cod{enc\_rotorfus} (3,000 casos cada una), \cod{enc\_plug} (300 tableros
+$\times$ 26 letras), \cod{enc\_letter} (1,500 casos por variante).\\
+Co-simulación & La MTM de descifrado (\cod{bmb\_decrypt}\,$\to$\,\cod{enc\_letter}) produce, letra por
+letra, lo mismo que la referencia en \textbf{1,000 mensajes} (más 200 con la variante compuesta), y deja en
+T1 las posiciones avanzadas. La Bombe-MTM completa deja en T5 y T3 exactamente lo que predice la búsqueda de
+referencia: 20 aceptaciones, 5 rechazos, 4 corridas exhaustivas y el cruce de órdenes de rotores.\\
+Sistema (lentas) & Validación con el esquema de las máquinas grandes, y los casos de aceptación, rechazo y
+falso positivo del nivel M completo, ejecutados con la MTM.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Las pruebas detectan errores reales.} Introdujimos a propósito tres errores en copias del código:
+quitar el doble paso, intercambiar dos letras del rotor I e invertir el orden de los rotores en la ruta. Las
+pruebas fallaron en 8, 3 y 7 casos respectivamente. Durante el desarrollo, las pruebas encontraron cuatro
+errores reales de la $\delta$ generada, que corregimos:
+\begin{itemize}[nosep]
+\item La poda marcaba \ding{55} antes de comprobar que la alineación cupiera.
+\item Dos errores de posición del cabezal al escribir el registro.
+\item Nombres de estado con símbolos no permitidos por el Contrato~2.
+\end{itemize}
+
+\subsection{Nivel M: la MTM completa, transición por transición}
+
+El mensaje de demostración es \MsgClaro, cifrado con la clave real \ClaveReal (orden II-V-III,
+reflector~B, anillos BUL y 5 cables). Así se obtiene el cifrado interceptado \MsgCifrado. En el nivel M
+la búsqueda conoce orden, reflector, anillos y plugboard, y parte de \KappaCero: las $26^3$ posiciones
+son desconocidas.
+
+\input{generated/tab_nivelm.tex}
+
+\begin{itemize}[nosep]
+\item \textbf{Aceptación} (\cod{WETTERBERICHT}). La máquina prueba \NAcc configuraciones y acepta con la
+  clave real. T3 queda con el texto claro (tabla~\ref{tab:cintas}). La poda deja \AlinAcc alineaciones.
+\item \textbf{Rechazo} (\cod{KEINEBESONDERENEREIGNISSE}, ausente del mensaje). Recorre las \NRej
+  configuraciones y termina en $\qrej$ con T5 $=\TCincoRej$.
+\item \textbf{Falso positivo} (\cod{REG}, tres letras). Acepta en la configuración número \NFal,
+  \FalsoConf, que \emph{no} es la clave real. En modo exhaustivo hay \RegistrosExh coincidencias en
+  total: una verdadera y \FalsosExh falsos positivos.
+\end{itemize}
+
+\subsection{Nivel F: motor acelerado validado por co-simulación}
+
+\cod{bombe/fast.py} calcula la misma búsqueda con arreglos de numpy, para las 17,576 posiciones de un orden
+a la vez, y respeta la semántica de la MTM: orden de enumeración, poda, primera alineación y contador $N$.
+Reproduce cada corrida de la MTM (tabla~\ref{tab:cosimF}) y coincide con la búsqueda de referencia en todas
+las pruebas aleatorias. Sobre el nivel F completo (60 órdenes, 1,054,560 configuraciones) encuentra la clave
+real (\FAccClave) tras \FAccN configuraciones en \FAccSeg~s. Con el crib ausente recorre las
+\FRejN configuraciones en \FRejSeg~s.
+
+\input{generated/tab_cosimF.tex}
+
+\subsection{Falsos positivos: medidos contra estimados}
+
+Con un crib de $m$ letras y $A$ alineaciones permitidas, una configuración incorrecta reproduce el crib por
+azar con probabilidad $1-(1-25^{-m})^A$. Usamos $25^{-m}$ y no $26^{-m}$: en una alineación permitida
+$w_j\ne c_j$, y para una clave incorrecta $E_t(c_j)$ es aproximadamente uniforme entre las 25 letras
+distintas de $c_j$ (teorema~\ref{teo:nofijo}). Esto ajusta la estimación del Workpath, que usa $26^{-m}$.
+La tabla~\ref{tab:falsos} compara ambas estimaciones con el conteo exhaustivo medido. Con $m\ge 7$ no hubo
+ningún falso positivo; con $m=4$ hubo decenas. Por eso los cribs históricos largos funcionan y los cortos
+no. Las desviaciones entre lo medido y lo estimado son las esperables en un conteo aleatorio: las
+coincidencias no son independientes, porque provienen del mismo mensaje.
+
+\input{generated/tab_falsos.tex}
+
+\subsection{Costo de las subrutinas y tamaño de las máquinas}
+
+\input{generated/tab_subrutinas.tex}
+
+Las subrutinas sin plugboard tienen \emph{tiempo constante}, independiente de los datos (por ejemplo,
+\cod{enc\_shift} siempre tarda $22+2i$ pasos, verificado en las $26^3$ entradas). El plugboard es lo único
+cuyo costo depende de la letra, porque recorre los pares hasta encontrarla.

@@ -1,0 +1,734 @@
+{
+  "entorno": {
+    "python": "3.13.18",
+    "sistema": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39"
+  },
+  "velocidad_motor": {
+    "pasos": 3000000,
+    "segundos": 2.298,
+    "pasos_por_segundo": 1305543
+  },
+  "tamanos": [
+    {
+      "maquina": "enc_shift_fwd_l",
+      "states": 148,
+      "rules": 1472,
+      "delta": 124050735104
+    },
+    {
+      "maquina": "enc_shift_back_l",
+      "states": 148,
+      "rules": 1472,
+      "delta": 124050735104
+    },
+    {
+      "maquina": "enc_perm_fwd_l",
+      "states": 4,
+      "rules": 132,
+      "delta": 2181562368
+    },
+    {
+      "maquina": "enc_rotor_fwd_l",
+      "states": 298,
+      "rules": 3076,
+      "delta": 250283032576
+    },
+    {
+      "maquina": "enc_rotorfus_fwd_l",
+      "states": 374,
+      "rules": 4402,
+      "delta": 356261036032
+    },
+    {
+      "maquina": "enc_perm_back_l",
+      "states": 4,
+      "rules": 132,
+      "delta": 2181562368
+    },
+    {
+      "maquina": "enc_rotor_back_l",
+      "states": 298,
+      "rules": 3076,
+      "delta": 250283032576
+    },
+    {
+      "maquina": "enc_rotorfus_back_l",
+      "states": 374,
+      "rules": 4402,
+      "delta": 356261036032
+    },
+    {
+      "maquina": "enc_shift_fwd_m",
+      "states": 150,
+      "rules": 1474,
+      "delta": 126198218752
+    },
+    {
+      "maquina": "enc_shift_back_m",
+      "states": 150,
+      "rules": 1474,
+      "delta": 126198218752
+    },
+    {
+      "maquina": "enc_perm_fwd_m",
+      "states": 5,
+      "rules": 133,
+      "delta": 3255304192
+    },
+    {
+      "maquina": "enc_rotor_fwd_m",
+      "states": 303,
+      "rules": 3081,
+      "delta": 255651741696
+    },
+    {
+      "maquina": "enc_rotorfus_fwd_m",
+      "states": 375,
+      "rules": 4403,
+      "delta": 357334777856
+    },
+    {
+      "maquina": "enc_perm_back_m",
+      "states": 5,
+      "rules": 133,
+      "delta": 3255304192
+    },
+    {
+      "maquina": "enc_rotor_back_m",
+      "states": 303,
+      "rules": 3081,
+      "delta": 255651741696
+    },
+    {
+      "maquina": "enc_rotorfus_back_m",
+      "states": 375,
+      "rules": 4403,
+      "delta": 357334777856
+    },
+    {
+      "maquina": "enc_shift_fwd_r",
+      "states": 152,
+      "rules": 1476,
+      "delta": 128345702400
+    },
+    {
+      "maquina": "enc_shift_back_r",
+      "states": 152,
+      "rules": 1476,
+      "delta": 128345702400
+    },
+    {
+      "maquina": "enc_perm_fwd_r",
+      "states": 7,
+      "rules": 135,
+      "delta": 5402787840
+    },
+    {
+      "maquina": "enc_rotor_fwd_r",
+      "states": 309,
+      "rules": 3087,
+      "delta": 262094192640
+    },
+    {
+      "maquina": "enc_rotorfus_fwd_r",
+      "states": 377,
+      "rules": 4405,
+      "delta": 359482261504
+    },
+    {
+      "maquina": "enc_perm_back_r",
+      "states": 7,
+      "rules": 135,
+      "delta": 5402787840
+    },
+    {
+      "maquina": "enc_rotor_back_r",
+      "states": 309,
+      "rules": 3087,
+      "delta": 262094192640
+    },
+    {
+      "maquina": "enc_rotorfus_back_r",
+      "states": 377,
+      "rules": 4405,
+      "delta": 359482261504
+    },
+    {
+      "maquina": "enc_reflect",
+      "states": 11,
+      "rules": 61,
+      "delta": 9677307904
+    },
+    {
+      "maquina": "enc_plug",
+      "states": 22,
+      "rules": 1457,
+      "delta": 17970495488
+    },
+    {
+      "maquina": "enc_step",
+      "states": 168,
+      "rules": 1141,
+      "delta": 149149450240
+    },
+    {
+      "maquina": "enc_copy",
+      "states": 2,
+      "rules": 26,
+      "delta": 436207616
+    },
+    {
+      "maquina": "enc_advance",
+      "states": 2,
+      "rules": 1,
+      "delta": 1073741824
+    },
+    {
+      "maquina": "enc_letter",
+      "states": 2468,
+      "rules": 30563,
+      "delta": 2342433849344
+    },
+    {
+      "maquina": "enc_letter_comp",
+      "states": 2036,
+      "rules": 22631,
+      "delta": 1732335632384
+    },
+    {
+      "maquina": "bombe_main",
+      "states": 2754,
+      "rules": 36377,
+      "delta": 2592707969024
+    },
+    {
+      "maquina": "bombe_main_exh",
+      "states": 2770,
+      "rules": 36396,
+      "delta": 2607824240640
+    },
+    {
+      "maquina": "bombe_main_ord",
+      "states": 2900,
+      "rules": 36616,
+      "delta": 2722496512000
+    }
+  ],
+  "pasos_subrutinas": {
+    "enc_shift_fwd_r": {
+      "min": 26,
+      "media": 26,
+      "max": 26
+    },
+    "enc_perm_fwd_r": {
+      "min": 6,
+      "media": 6,
+      "max": 6
+    },
+    "enc_rotor_fwd_r (compuesto)": {
+      "min": 58,
+      "media": 58,
+      "max": 58
+    },
+    "enc_rotorfus_fwd_r (un barrido)": {
+      "min": 26,
+      "media": 26,
+      "max": 26
+    },
+    "enc_reflect": {
+      "min": 10,
+      "media": 10,
+      "max": 10
+    },
+    "enc_step": {
+      "min": 18,
+      "media": 18,
+      "max": 18
+    },
+    "enc_letter un barrido, 0 cables": {
+      "min": 238,
+      "media": 238,
+      "max": 238
+    },
+    "enc_letter compuesto, 0 cables": {
+      "min": 406,
+      "media": 406,
+      "max": 406
+    },
+    "enc_plug, 0 cables": {
+      "min": 31,
+      "media": 31,
+      "max": 31
+    },
+    "enc_letter un barrido, 5 cables": {
+      "min": 242,
+      "media": 284.4,
+      "max": 294
+    },
+    "enc_letter compuesto, 5 cables": {
+      "min": 416,
+      "media": 452.8,
+      "max": 462
+    },
+    "enc_plug, 5 cables": {
+      "min": 33,
+      "media": 53.6,
+      "max": 59
+    },
+    "enc_letter un barrido, 10 cables": {
+      "min": 248,
+      "media": 309.5,
+      "max": 354
+    },
+    "enc_letter compuesto, 10 cables": {
+      "min": 410,
+      "media": 480.5,
+      "max": 522
+    },
+    "enc_plug, 10 cables": {
+      "min": 33,
+      "media": 66.8,
+      "max": 89
+    }
+  },
+  "nivel_f": {
+    "cosimulacion_F_vs_M": [
+      {
+        "caso": "accept",
+        "igual": true,
+        "segundos_F": 0.091,
+        "segundos_MTM": 65.25,
+        "aceleracion": 720
+      },
+      {
+        "caso": "reject",
+        "igual": true,
+        "segundos_F": 0.079,
+        "segundos_MTM": 111.21,
+        "aceleracion": 1407
+      },
+      {
+        "caso": "falso",
+        "igual": true,
+        "segundos_F": 0.089,
+        "segundos_MTM": 1.52,
+        "aceleracion": 17
+      },
+      {
+        "caso": "falso_exh",
+        "igual": true,
+        "segundos_F": 0.087,
+        "segundos_MTM": 116.62,
+        "aceleracion": 1336
+      }
+    ],
+    "F_accept": {
+      "crib": "WETTERBERICHT",
+      "estado": "accept",
+      "configuraciones_probadas": 397614,
+      "segundos": 1.89,
+      "registros": [
+        [
+          "⊢253#B#QEV#BUL#AV;BS;CG;DL;FU⊣",
+          3
+        ]
+      ]
+    },
+    "F_reject": {
+      "crib": "KEINEBESONDERENEREIGNISSE",
+      "estado": "reject",
+      "configuraciones_probadas": 1054560,
+      "segundos": 4.6,
+      "registros": []
+    },
+    "falsos_positivos_F": [
+      {
+        "m": 1,
+        "crib": "W",
+        "alineaciones_permitidas": 30,
+        "coincidencias": 744114,
+        "verdaderas": 1,
+        "falsos_positivos": 744113,
+        "estimacion_falsos": 744669.48,
+        "estimacion_workpath_26": 1216800.0,
+        "segundos": 14.47
+      },
+      {
+        "m": 2,
+        "crib": "WE",
+        "alineaciones_permitidas": 26,
+        "coincidencias": 41810,
+        "verdaderas": 1,
+        "falsos_positivos": 41809,
+        "estimacion_falsos": 43003.43,
+        "estimacion_workpath_26": 40560.0,
+        "segundos": 6.77
+      },
+      {
+        "m": 3,
+        "crib": "WET",
+        "alineaciones_permitidas": 26,
+        "coincidencias": 1848,
+        "verdaderas": 1,
+        "falsos_positivos": 1847,
+        "estimacion_falsos": 1753.38,
+        "estimacion_workpath_26": 1560.0,
+        "segundos": 5.43
+      },
+      {
+        "m": 4,
+        "crib": "WETT",
+        "alineaciones_permitidas": 25,
+        "coincidencias": 81,
+        "verdaderas": 1,
+        "falsos_positivos": 80,
+        "estimacion_falsos": 67.49,
+        "estimacion_workpath_26": 57.69,
+        "segundos": 6.55
+      },
+      {
+        "m": 5,
+        "crib": "WETTE",
+        "alineaciones_permitidas": 21,
+        "coincidencias": 5,
+        "verdaderas": 1,
+        "falsos_positivos": 4,
+        "estimacion_falsos": 2.27,
+        "estimacion_workpath_26": 1.86,
+        "segundos": 6.06
+      },
+      {
+        "m": 6,
+        "crib": "WETTER",
+        "alineaciones_permitidas": 21,
+        "coincidencias": 2,
+        "verdaderas": 1,
+        "falsos_positivos": 1,
+        "estimacion_falsos": 0.09,
+        "estimacion_workpath_26": 0.07,
+        "segundos": 5.75
+      },
+      {
+        "m": 7,
+        "crib": "WETTERB",
+        "alineaciones_permitidas": 20,
+        "coincidencias": 1,
+        "verdaderas": 1,
+        "falsos_positivos": 0,
+        "estimacion_falsos": 0.0,
+        "estimacion_workpath_26": 0.0,
+        "segundos": 6.2
+      },
+      {
+        "m": 8,
+        "crib": "WETTERBE",
+        "alineaciones_permitidas": 17,
+        "coincidencias": 1,
+        "verdaderas": 1,
+        "falsos_positivos": 0,
+        "estimacion_falsos": 0.0,
+        "estimacion_workpath_26": 0.0,
+        "segundos": 5.93
+      }
+    ]
+  },
+  "bombe_real": [
+    {
+      "longitud_crib": 13,
+      "aristas": 13,
+      "letras": 17,
+      "componentes": 5,
+      "ciclos": 1,
+      "letra_prueba": "H",
+      "posiciones_probadas": 17576,
+      "paradas": 23,
+      "paradas_verdaderas": 1,
+      "paradas_falsas": 22,
+      "segundos": 3.75,
+      "clavijas_deducidas_parada_verdadera": {
+        "B": "S",
+        "C": "G",
+        "D": "L",
+        "G": "C",
+        "H": "Z",
+        "I": "N",
+        "J": "J",
+        "K": "M",
+        "L": "D",
+        "M": "K",
+        "N": "I",
+        "R": "X",
+        "S": "B",
+        "T": "T",
+        "X": "R",
+        "Z": "H"
+      }
+    },
+    {
+      "longitud_crib": 20,
+      "aristas": 20,
+      "letras": 19,
+      "componentes": 3,
+      "ciclos": 4,
+      "letra_prueba": "E",
+      "posiciones_probadas": 17576,
+      "paradas": 1,
+      "paradas_verdaderas": 1,
+      "paradas_falsas": 0,
+      "segundos": 5.72,
+      "clavijas_deducidas_parada_verdadera": {
+        "A": "V",
+        "B": "S",
+        "C": "G",
+        "D": "L",
+        "E": "E",
+        "F": "U",
+        "G": "C",
+        "H": "Z",
+        "I": "N",
+        "J": "J",
+        "K": "M",
+        "L": "D",
+        "M": "K",
+        "N": "I",
+        "O": "W",
+        "Q": "Q",
+        "R": "X",
+        "S": "B",
+        "T": "T",
+        "U": "F",
+        "V": "A",
+        "W": "O",
+        "X": "R",
+        "Y": "Y",
+        "Z": "H"
+      }
+    },
+    {
+      "longitud_crib": 26,
+      "aristas": 26,
+      "letras": 21,
+      "componentes": 1,
+      "ciclos": 6,
+      "letra_prueba": "E",
+      "posiciones_probadas": 17576,
+      "paradas": 1,
+      "paradas_verdaderas": 1,
+      "paradas_falsas": 0,
+      "segundos": 7.3,
+      "clavijas_deducidas_parada_verdadera": {
+        "A": "V",
+        "B": "S",
+        "C": "G",
+        "D": "L",
+        "E": "E",
+        "F": "U",
+        "G": "C",
+        "H": "Z",
+        "I": "N",
+        "J": "J",
+        "K": "M",
+        "L": "D",
+        "M": "K",
+        "N": "I",
+        "O": "W",
+        "Q": "Q",
+        "R": "X",
+        "S": "B",
+        "T": "T",
+        "U": "F",
+        "V": "A",
+        "W": "O",
+        "X": "R",
+        "Y": "Y",
+        "Z": "H"
+      }
+    },
+    {
+      "longitud_crib": 33,
+      "aristas": 33,
+      "letras": 23,
+      "componentes": 1,
+      "ciclos": 11,
+      "letra_prueba": "E",
+      "posiciones_probadas": 17576,
+      "paradas": 1,
+      "paradas_verdaderas": 1,
+      "paradas_falsas": 0,
+      "segundos": 9.41,
+      "clavijas_deducidas_parada_verdadera": {
+        "A": "V",
+        "B": "S",
+        "C": "G",
+        "D": "L",
+        "E": "E",
+        "F": "U",
+        "G": "C",
+        "H": "Z",
+        "I": "N",
+        "J": "J",
+        "K": "M",
+        "L": "D",
+        "M": "K",
+        "N": "I",
+        "O": "W",
+        "Q": "Q",
+        "R": "X",
+        "S": "B",
+        "T": "T",
+        "U": "F",
+        "V": "A",
+        "W": "O",
+        "X": "R",
+        "Y": "Y",
+        "Z": "H"
+      }
+    }
+  ],
+  "multi2single": [
+    {
+      "maquina": "ctl_ejemplo_wcw",
+      "n": 3,
+      "igual": true,
+      "estado": "accept",
+      "pasos_k": 7,
+      "pasos_1": 75,
+      "pasos_simulados": 7,
+      "celdas_1": 6,
+      "factor": 10.71,
+      "delta1_usadas": 74
+    },
+    {
+      "maquina": "ctl_ejemplo_wcw",
+      "n": 5,
+      "igual": true,
+      "estado": "accept",
+      "pasos_k": 10,
+      "pasos_1": 147,
+      "pasos_simulados": 10,
+      "celdas_1": 8,
+      "factor": 14.7,
+      "delta1_usadas": 118
+    },
+    {
+      "maquina": "ctl_ejemplo_wcw",
+      "n": 9,
+      "igual": true,
+      "estado": "accept",
+      "pasos_k": 16,
+      "pasos_1": 363,
+      "pasos_simulados": 16,
+      "celdas_1": 12,
+      "factor": 22.69,
+      "delta1_usadas": 290
+    },
+    {
+      "maquina": "ctl_ejemplo_wcw",
+      "n": 17,
+      "igual": true,
+      "estado": "accept",
+      "pasos_k": 28,
+      "pasos_1": 1083,
+      "pasos_simulados": 28,
+      "celdas_1": 20,
+      "factor": 38.68,
+      "delta1_usadas": 617
+    },
+    {
+      "maquina": "ctl_ejemplo_wcw",
+      "n": 33,
+      "igual": true,
+      "estado": "accept",
+      "pasos_k": 52,
+      "pasos_1": 3675,
+      "pasos_simulados": 52,
+      "celdas_1": 36,
+      "factor": 70.67,
+      "delta1_usadas": 1836
+    },
+    {
+      "maquina": "ctl_ejemplo_wcw",
+      "n": 65,
+      "igual": true,
+      "estado": "accept",
+      "pasos_k": 100,
+      "pasos_1": 13467,
+      "pasos_simulados": 100,
+      "celdas_1": 68,
+      "factor": 134.67,
+      "delta1_usadas": 3514
+    },
+    {
+      "maquina": "ctl_ejemplo_wcw",
+      "n": 129,
+      "igual": true,
+      "estado": "accept",
+      "pasos_k": 196,
+      "pasos_1": 51483,
+      "pasos_simulados": 196,
+      "celdas_1": 132,
+      "factor": 262.67,
+      "delta1_usadas": 7892
+    },
+    {
+      "maquina": "bmb_decrypt",
+      "n": 1,
+      "igual": true,
+      "estado": "accept",
+      "pasos_k": 245,
+      "pasos_1": 8567,
+      "pasos_simulados": 245,
+      "celdas_1": 18,
+      "factor": 34.97,
+      "delta1_usadas": 5020
+    },
+    {
+      "maquina": "bmb_decrypt",
+      "n": 2,
+      "igual": true,
+      "estado": "accept",
+      "pasos_k": 485,
+      "pasos_1": 16961,
+      "pasos_simulados": 485,
+      "celdas_1": 18,
+      "factor": 34.97,
+      "delta1_usadas": 8053
+    },
+    {
+      "maquina": "bmb_decrypt",
+      "n": 4,
+      "igual": true,
+      "estado": "accept",
+      "pasos_k": 965,
+      "pasos_1": 33749,
+      "pasos_simulados": 965,
+      "celdas_1": 18,
+      "factor": 34.97,
+      "delta1_usadas": 14808
+    },
+    {
+      "maquina": "bmb_decrypt",
+      "n": 8,
+      "igual": true,
+      "estado": "accept",
+      "pasos_k": 1925,
+      "pasos_1": 67325,
+      "pasos_simulados": 1925,
+      "celdas_1": 18,
+      "factor": 34.97,
+      "delta1_usadas": 27203
+    },
+    {
+      "maquina": "bmb_decrypt",
+      "n": 16,
+      "igual": true,
+      "estado": "accept",
+      "pasos_k": 3845,
+      "pasos_1": 149857,
+      "pasos_simulados": 3845,
+      "celdas_1": 20,
+      "factor": 38.97,
+      "delta1_usadas": 49739
+    }
+  ]
+}

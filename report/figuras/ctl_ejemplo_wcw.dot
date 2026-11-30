@@ -1,0 +1,18 @@
+digraph "ctl_ejemplo_wcw" {
+  rankdir=LR; node [shape=circle, fontsize=10]; edge [fontsize=8];
+  __start [shape=point]; __start -> "ctl_wcw_ini";
+  "ctl_wcw_ini" [shape=circle];
+  "ctl_acc" [shape=doublecircle];
+  "ctl_rej" [shape=octagon];
+  "ctl_wcw_copia" [shape=circle];
+  "ctl_wcw_rew" [shape=circle];
+  "ctl_wcw_cmp" [shape=circle];
+  "ctl_wcw_ini" -> "ctl_wcw_copia" [label="2:*/⊢,R"];
+  "ctl_wcw_copia" -> "ctl_wcw_copia" [label="1:A/*,R 2:*/A,R\n1:B/*,R 2:*/B,R\n1:C/*,R 2:*/C,R\n1:D/*,R 2:*/D,R\n(+22 reglas)"];
+  "ctl_wcw_copia" -> "ctl_wcw_rew" [label="1:#/*,R 2:*/*,L"];
+  "ctl_wcw_copia" -> "ctl_rej" [label="1:_/*,S"];
+  "ctl_wcw_rew" -> "ctl_wcw_rew" [label="2:A/*,L\n2:B/*,L\n2:C/*,L\n2:D/*,L\n(+22 reglas)"];
+  "ctl_wcw_rew" -> "ctl_wcw_cmp" [label="2:⊢/*,R"];
+  "ctl_wcw_cmp" -> "ctl_wcw_cmp" [label="1:A/*,R 2:A/*,R\n1:B/*,R 2:B/*,R\n1:C/*,R 2:C/*,R\n1:D/*,R 2:D/*,R\n(+22 reglas)"];
+  "ctl_wcw_cmp" -> "ctl_acc" [label="1:_/*,S 2:_/*,S"];
+}

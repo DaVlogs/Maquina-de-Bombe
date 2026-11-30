@@ -4,7 +4,12 @@ __pycache__/
 venv/
 .pytest_cache/
 .ruff_cache/
-*.aux
-*.log
-*.out
 .DS_Store
+results/trazas/
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz

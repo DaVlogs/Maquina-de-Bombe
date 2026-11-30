@@ -1,0 +1,13 @@
+\begin{table}[H]\centering\small
+\caption{Nivel M ejecutado transición por transición con la Bombe-MTM completa (cifras medidas).}\label{tab:nivelm}
+\resizebox{\linewidth}{!}{\begin{tabular}{llcrrrrrc}
+\toprule
+Caso & Crib & Resultado & Config. & Pasos $T_M$ & Seg. & Pasos/config. & Celdas $S_M$ & = oráculo \\
+\midrule
+Aceptación & \texttt{WETTERBERICHT} & acepta & 10,942 & 96,384,171 & 65.2 & 8,809 & 217 & sí \\
+Falso positivo & \texttt{REG} & acepta & 233 & 2,072,239 & 1.5 & 8,894 & 207 & sí \\
+Rechazo & \texttt{K\allowbreak{}E\allowbreak{}I\allowbreak{}N\allowbreak{}E\allowbreak{}B\allowbreak{}E\allowbreak{}S\allowbreak{}O\allowbreak{}N\allowbreak{}D\allowbreak{}E\allowbreak{}R\allowbreak{}E\allowbreak{}N\allowbreak{}E\allowbreak{}R\allowbreak{}E\allowbreak{}I\allowbreak{}G\allowbreak{}N\allowbreak{}I\allowbreak{}S\allowbreak{}S\allowbreak{}E} & rechaza & 17,576 & 153,406,600 & 111.2 & 8,728 & 198 & sí \\
+Falso positivo (exhaustivo) & \texttt{REG} & acepta & 17,576 & 156,425,262 & 116.6 & 8,900 & 1,263 & sí \\
+\bottomrule
+\end{tabular}}
+\end{table}

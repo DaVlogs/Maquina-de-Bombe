@@ -1,0 +1,46 @@
+\section{Conclusiones, trabajo futuro y bibliografía}\label{sec:conclusiones}
+
+\paragraph{Conclusiones.}
+\begin{enumerate}[nosep]
+\item Una Máquina de Turing Multicinta de 5 cintas, con \QBombe estados y una $\delta$ generada a partir
+  del modelo matemático, reproduce el flujo de la Bombe sobre una Enigma~I completa (rotores con muescas y
+  doble paso, reflector y plugboard). La Enigma vive dentro de ella como subautómata y actualiza su estado
+  interno en T1 tras cada símbolo.
+\item La máquina es correcta: se detiene siempre y acepta exactamente $\Lb$ (teorema~\ref{teo:correcta}).
+  Además se verificó de forma exhaustiva por partes y por co-simulación completa contra una referencia que,
+  a su vez, coincide con una implementación independiente y con un mensaje histórico.
+\item $\Lb$ es recursivo, por lo tanto recursivamente enumerable y de tipo~0. Como usa espacio lineal,
+  también es de tipo~1. Su costo es polinomial con $K$ fijo, con una constante enorme, y exponencial al
+  crecer los parámetros. La versión generalizada está en NP; no afirmamos que sea NP-completa.
+\item Las cifras medidas ilustran la teoría:
+  \begin{itemize}[nosep]
+  \item El nivel M completo cuesta \PasosRej pasos.
+  \item La simulación de una cinta muestra el crecimiento cuadrático.
+  \item Los falsos positivos desaparecen con cribs de 7 letras o más.
+  \item El tablero diagonal evita enumerar el plugboard.
+  \end{itemize}
+\end{enumerate}
+
+\paragraph{Trabajo futuro.} Exportar una versión miniatura a JFLAP; implementar T6 y medir cuántas
+transiciones ahorra; ejecutar la MTM con PyPy o compilar la tabla de transiciones para recorrer el nivel F
+completo de forma literal (estimado en \EstimFHoras~h con CPython); expresar el modo Bombe real como MTM;
+estudiar formalmente la complejidad de ENIGMA-CRIB$_r$.
+
+\begin{thebibliography}{9}
+\bibitem{sipser} M.~Sipser. \emph{Introduction to the Theory of Computation}, 3.ª ed. Cengage Learning,
+  2013. (Cap.~3: máquinas multicinta y no deterministas; Teoremas 3.13 y 3.16).
+\bibitem{hmu} J.~E.~Hopcroft, R.~Motwani y J.~D.~Ullman. \emph{Introducción a la teoría de autómatas,
+  lenguajes y computación}, 3.ª ed. Pearson, 2007.
+\bibitem{turing36} A.~M.~Turing. On computable numbers, with an application to the Entscheidungsproblem.
+  \emph{Proceedings of the London Mathematical Society}, s2-42(1):230--265, 1936.
+\bibitem{kuroda} S.-Y.~Kuroda. Classes of languages and linear-bounded automata. \emph{Information and
+  Control}, 7(2):207--223, 1964.
+\bibitem{welchman} G.~Welchman. \emph{The Hut Six Story: Breaking the Enigma Codes}. McGraw-Hill, 1982.
+\bibitem{cryptomuseum} Crypto Museum. \emph{Enigma wiring}. \url{https://www.cryptomuseum.com}.
+  \pendiente{fecha de consulta y URL exacta de la página de cableados.}
+\bibitem{pyenigma} B.~Neal. \emph{py-enigma}: simulador de Enigma en Python (licencia MIT), paquete
+  \cod{py-enigma} en PyPI. Usado solo como implementación independiente en las pruebas.
+  \pendiente{versión exacta y URL del repositorio.}
+\bibitem{cryptocellar} F.~Weierud y G.~Sullivan. Transcripción del mensaje de la Operación Barbarossa
+  (1941), \url{http://cryptocellar.com}. \pendiente{URL exacta del documento.}
+\end{thebibliography}

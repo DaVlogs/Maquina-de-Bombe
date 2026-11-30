@@ -1,0 +1,26 @@
+digraph "enc_letter_bloques" {
+  rankdir=TB; node [shape=box, style=rounded, fontsize=10];
+  "enc_letter_copia" [label="enc_letter_copia\n(enc_copy: 2 estados, 26 reglas)"];
+  "enc_letter_avance" [label="enc_letter_avance\n(enc_step: 168 estados, 1141 reglas)"];
+  "enc_letter_plug1" [label="enc_letter_plug1\n(enc_plug: 22 estados, 1457 reglas)"];
+  "enc_letter_r_fwd" [label="enc_letter_r_fwd\n(enc_rotorfus_fwd_r: 377 estados, 4405 reglas)"];
+  "enc_letter_m_fwd" [label="enc_letter_m_fwd\n(enc_rotorfus_fwd_m: 375 estados, 4403 reglas)"];
+  "enc_letter_l_fwd" [label="enc_letter_l_fwd\n(enc_rotorfus_fwd_l: 374 estados, 4402 reglas)"];
+  "enc_letter_refl" [label="enc_letter_refl\n(enc_reflect: 11 estados, 61 reglas)"];
+  "enc_letter_l_back" [label="enc_letter_l_back\n(enc_rotorfus_back_l: 374 estados, 4402 reglas)"];
+  "enc_letter_m_back" [label="enc_letter_m_back\n(enc_rotorfus_back_m: 375 estados, 4403 reglas)"];
+  "enc_letter_r_back" [label="enc_letter_r_back\n(enc_rotorfus_back_r: 377 estados, 4405 reglas)"];
+  "enc_letter_plug2" [label="enc_letter_plug2\n(enc_plug: 22 estados, 1457 reglas)"];
+  "enc_letter_sig" [label="enc_letter_sig\n(enc_advance: 2 estados, 1 reglas)"];
+  "enc_letter_copia" -> "enc_letter_avance";
+  "enc_letter_avance" -> "enc_letter_plug1";
+  "enc_letter_plug1" -> "enc_letter_r_fwd";
+  "enc_letter_r_fwd" -> "enc_letter_m_fwd";
+  "enc_letter_m_fwd" -> "enc_letter_l_fwd";
+  "enc_letter_l_fwd" -> "enc_letter_refl";
+  "enc_letter_refl" -> "enc_letter_l_back";
+  "enc_letter_l_back" -> "enc_letter_m_back";
+  "enc_letter_m_back" -> "enc_letter_r_back";
+  "enc_letter_r_back" -> "enc_letter_plug2";
+  "enc_letter_plug2" -> "enc_letter_sig";
+}

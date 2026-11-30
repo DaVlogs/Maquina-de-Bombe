@@ -1,0 +1,56 @@
+\section{Implementación: motor, composición y trazas}\label{sec:impl}
+
+Todo el código está en Python~3.11+ (medido con Python \PyVersion) y se organiza como en el Workpath:
+\cod{spec/} (alfabetos, esquema JSON, codificación), \cod{enigma/} (cableados, referencia, generador de
+$\delta$), \cod{engine/} (simulador, composición, trazas, conversión a una cinta), \cod{bombe/} (generador
+de la Bombe-MTM, controlador, nivel F, modo Bombe real), \cod{tests/}, \cod{demo/} y \cod{report/}.
+
+\subsection{Formato y validación (\cod{engine/mtm.py})}
+
+Una máquina es un archivo \cod{.mtm.json} (Contrato~1) con \cod{name}, \cod{k}, \cod{states},
+\cod{start}, \cod{accept}, \cod{reject}, \cod{blank} y \cod{delta}, una regla por línea. Al cargarla, el
+motor verifica:
+\begin{enumerate}[nosep]
+\item Estados declarados, únicos y con prefijo válido (patrón \verb|^(enc_|\verb+|+\verb|bmb_|\verb+|+\verb|ctl_)[A-Za-z0-9_]+$|).
+\item Símbolos en $\Gamma\cup\{*\}$, movimientos en $\{L,R,S\}$ y longitudes iguales a $k$.
+\item Ninguna transición sale de un estado de paro.
+\item \textbf{Determinismo exacto} (proposición~\ref{prop:det}). Las reglas de cada estado se agrupan por
+  \emph{máscara}: el conjunto de cintas donde fijan símbolo. Dentro de un grupo, dos reglas iguales son un
+  error. Entre dos grupos con máscaras $m_1,m_2$, se proyectan las claves sobre $m_1\cap m_2$; si las
+  proyecciones se intersecan, existe una tupla que dispara ambas reglas.
+\end{enumerate}
+Además, \cod{spec/mtm\_schema.json} (JSON Schema 2020-12) valida la estructura de todos los archivos.
+
+\subsection{Ejecución}
+
+El motor compila las reglas a tablas: para cada estado, una lista de pares (máscara, diccionario) indexados
+por los símbolos de las cintas de la máscara. Cada paso lee esos símbolos, busca en el diccionario, aplica
+las escrituras y mueve los cabezales. Las cintas son listas que se extienden con blancos hacia ambos lados
+(cinta infinita en las dos direcciones). Las métricas son $T_M$, el número de transiciones, y $S_M$, el
+intervalo de celdas visitadas por cinta. Hay un límite \cod{max\_steps} para detectar bucles. Un observador
+opcional permite trazas paso a paso o vistas en vivo cada $N$ pasos. La velocidad medida es de
+\VelMotor pasos por segundo en una máquina trivial y de \VelNivelM en la Bombe-MTM.
+
+\subsection{Composición (\cod{engine/compose.py})}
+
+\begin{itemize}[nosep]
+\item \cod{call(M, inst)}: copia de $M$ con todos sus estados renombrados \cod{inst\_\_estado}. Es una
+  llamada a subrutina por expansión en línea: no hay pila y el resultado es una MTM ordinaria.
+\item \cod{sequence(M$_1$,\dots,M$_n$)}: identifica cada estado de aceptación de $M_i$ con el inicial de
+  $M_{i+1}$.
+\item \cod{loop\_while(M, cinta, continuar, salir)}: agrega un estado de prueba que, según el símbolo
+  leído, entra al cuerpo o sale; la salida del cuerpo regresa a la prueba.
+\item \cod{link}: la operación general (salida $\mapsto$ destino), usada para el ensamble con varias salidas.
+\end{itemize}
+Antes de unir las partes se comprueba que sus estados sean disjuntos (chequeo de colisiones) y que conserven
+el prefijo. Como cada parte es determinista y sus estados son disjuntos, la unión también lo es; de todos
+modos el motor lo vuelve a verificar al cargar.
+
+\subsection{Generadores, trazas y diagramas}
+
+La $\delta$ no se escribe a mano: \cod{enigma/gen\_enigma\_mtm.py} y \cod{bombe/gen\_bombe\_mtm.py} la
+generan desde el modelo matemático, usando las mismas tablas de cableado que la referencia (sin duplicar
+datos). \cod{engine/trace.py} escribe trazas JSON Lines (paso, estado y las cinco cintas con su cabezal) y
+diagramas Graphviz a partir del JSON (figuras~\ref{fig:flujo}--\ref{fig:letter}).
+
+\input{generated/tab_tamanos.tex}

@@ -1,0 +1,25 @@
+digraph flujo {
+  rankdir=TB; node [shape=box, style=rounded, fontsize=10, fontname="Helvetica"];
+  edge [fontsize=9, fontname="Helvetica"];
+  load [label="ctl_load\nT2 → T1, T2, T4"];
+  init [label="bmb_init\nT3 ← ⊢ ; encabezado de T5"];
+  prune [label="bmb_prune\nmáscara de poda en T5 (E(x) ≠ x)"];
+  save [label="bmb_save\nS ← POS(T1) ; N ← N+1"];
+  dec [label="bmb_decrypt\nmientras T2 lea letra: enc_letter\n(T1, T2 → T3)"];
+  rest [label="bmb_restore\nPOS(T1) ← S"];
+  crib [label="bmb_crib\ncomparar T3 con T4 en cada\nalineación con ✓ en la máscara"];
+  rec [label="bmb_record\nT5 ← ✓ configuración # AL"];
+  odo [label="bmb_odometer\nsiguiente configuración en T1"];
+  fin [label="bmb_final\nT5 ← ✗"];
+  acc [label="ctl_acc", shape=doublecircle];
+  rej [label="ctl_rej", shape=octagon];
+  load -> init -> prune -> save -> dec -> rest -> crib;
+  crib -> rec [label="coincide"];
+  crib -> odo [label="no coincide"];
+  rec -> acc [label="modo normal"];
+  rec -> odo [label="modo exhaustivo", style=dashed];
+  odo -> save [label="hay siguiente"];
+  odo -> fin [label="agotado"];
+  fin -> rej;
+  load -> rej [label="crib vacío", style=dotted];
+}

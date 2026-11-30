@@ -1,0 +1,18 @@
+{
+  "name": "enc_advance",
+  "k": 5,
+  "states": [
+    "enc_advance_q0",
+    "enc_advance_fin"
+  ],
+  "start": "enc_advance_q0",
+  "accept": [
+    "enc_advance_fin"
+  ],
+  "reject": [],
+  "blank": "_",
+  "description": "T2 y T3 a la derecha",
+  "delta": [
+    {"q":"enc_advance_q0","read":["*","*","*","*","*"],"q2":"enc_advance_fin","write":["*","*","*","*","*"],"move":["S","R","R","S","S"]}
+  ]
+}

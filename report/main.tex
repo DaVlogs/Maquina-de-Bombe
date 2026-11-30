@@ -1,0 +1,93 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% babel en español si está instalado (Overleaf lo tiene); si no, nombres a mano.
+\IfFileExists{spanish.ldf}{%
+  \usepackage[spanish,es-noshorthands,es-tabla]{babel}%
+}{%
+  \usepackage[english]{babel}%
+  \addto\captionsenglish{%
+    \renewcommand{\contentsname}{Índice}%
+    \renewcommand{\tablename}{Tabla}%
+    \renewcommand{\figurename}{Figura}%
+    \renewcommand{\refname}{Referencias}%
+    \renewcommand{\abstractname}{Resumen}}%
+}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,float,graphicx,xcolor,caption,enumitem,longtable}
+\usepackage{pifont}
+\usepackage{xspace}
+\usepackage{newunicodechar}
+\usepackage[hidelinks]{hyperref}
+
+% Símbolos de cinta que aparecen en los contenidos generados.
+\newunicodechar{⊢}{\ensuremath{\vdash}}
+\newunicodechar{⊣}{\ensuremath{\dashv}}
+\newunicodechar{✓}{\ding{51}}
+\newunicodechar{✗}{\ding{55}}
+\newunicodechar{·}{\textperiodcentered}
+
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}[section]
+\newtheorem{ejemplo}[definicion]{Ejemplo}
+\newtheorem{observacion}[definicion]{Observación}
+\theoremstyle{plain}
+\newtheorem{teorema}[definicion]{Teorema}
+\newtheorem{lema}[definicion]{Lema}
+\newtheorem{proposicion}[definicion]{Proposición}
+\newtheorem{corolario}[definicion]{Corolario}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\renewcommand{\proofname}{Demostración}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\blank}{\texttt{\_}}
+\newcommand{\cod}[1]{\texttt{#1}}
+\newcommand{\Lb}{L_{\mathrm{Bombe}}}
+\newcommand{\qacc}{q_{\mathrm{acc}}}
+\newcommand{\qrej}{q_{\mathrm{rej}}}
+\newcommand{\pendiente}[1]{\textcolor{orange!70!black}{[\textbf{Verificar:} #1]}}
+
+\input{generated/datos.tex}
+
+\title{\textbf{Máquina de Turing Multicinta que reproduce la Máquina Bombe\\
+con una simulación abstracta de la Máquina Enigma}\\[4pt]
+\large Proyecto final de Lenguajes Formales y Autómatas}
+\author{Equipo: \underline{\hspace{4cm}} \quad \underline{\hspace{4cm}} \quad \underline{\hspace{4cm}}\\[2pt]
+\underline{\hspace{4cm}} \quad \underline{\hspace{4cm}}\\[4pt]
+Ingeniería en Computación, FES Aragón, UNAM}
+\date{4 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Construimos y verificamos una Máquina de Turing Multicinta (MTM) determinista de cinco cintas que realiza
+la búsqueda de clave de la Bombe sobre una Enigma~I modelada como subautómata. La función de transición
+completa (\QBombe estados y \ReglasBombe reglas) se genera por programa, se serializa en JSON y se
+ejecuta transición por transición en un simulador propio. Todas las piezas se validan contra una
+implementación de referencia de Enigma, que a su vez se valida contra una implementación independiente y
+un mensaje histórico. En el nivel M (17,576 posiciones iniciales) la máquina completa encuentra la clave
+real en \PasosAcc pasos (\SegAcc~s), recorre todo el espacio y rechaza en \PasosRej pasos, y muestra
+un falso positivo con un crib de tres letras. Justificamos formalmente que el lenguaje reconocido es
+recursivo, de tipo~1 y de tipo~0, y precisamos en qué sentido la búsqueda de clave es costosa: con espacio
+de claves fijo el problema es decidible incluso en tiempo polinomial; el costo exponencial aparece al
+generalizar los parámetros. Todas las cifras de este documento se midieron y se generan automáticamente
+desde los resultados de ejecución.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\input{sec01_introduccion}
+\input{sec02_definicion}
+\input{sec03_enigma}
+\input{sec04_cintas}
+\input{sec05_implementacion}
+\input{sec06_teoria}
+\input{sec07_pruebas}
+\input{sec08_extras}
+\input{sec09_conclusiones}
+
+\end{document}
