@@ -1,0 +1,18 @@
+{
+  "name": "ctl_ejemplo_bucle",
+  "k": 5,
+  "states": [
+    "ctl_bucle",
+    "ctl_acc"
+  ],
+  "start": "ctl_bucle",
+  "accept": [
+    "ctl_acc"
+  ],
+  "reject": [],
+  "blank": "_",
+  "description": "Se mueve a la derecha para siempre.",
+  "delta": [
+    {"q":"ctl_bucle","read":["*","*","*","*","*"],"q2":"ctl_bucle","write":["*","*","*","*","*"],"move":["R","S","S","S","S"]}
+  ]
+}

@@ -1,0 +1,44 @@
+\section{Introducción y contexto histórico}\label{sec:intro}
+
+La máquina Enigma fue un dispositivo electromecánico de cifrado por rotores usado por las fuerzas armadas
+alemanas antes y durante la Segunda Guerra Mundial. Cada pulsación de tecla hacía pasar una corriente por
+un tablero de conexiones (\emph{plugboard}), tres rotores, un reflector y de regreso, de modo que cada
+letra se cifraba con una permutación distinta. El criptoanálisis de Enigma comenzó en Polonia (Marian
+Rejewski y el \emph{Biuro Szyfrów}, que construyeron la ``bomba'' criptológica) y continuó en Bletchley
+Park, donde Alan Turing diseñó la Bombe británica y Gordon Welchman propuso el tablero diagonal que la hizo
+mucho más eficaz~\cite{welchman}. \pendiente{fechas exactas de la bomba polaca (1938) y de la primera
+Bombe británica operativa (1940) contra una fuente histórica antes de entregar.}
+
+La Bombe no descifraba mensajes directamente: dada una conjetura de texto claro (\emph{crib}) alineada con
+el texto cifrado, recorría las posiciones posibles de los rotores y descartaba las que llevaban a una
+contradicción lógica. Es, en términos actuales, una búsqueda exhaustiva guiada por un verificador. El mismo
+Turing había definido en 1936 el modelo de cómputo que hoy lleva su nombre~\cite{turing36}; este proyecto
+une ambas ideas: modelamos la búsqueda de la Bombe como una Máquina de Turing Multicinta.
+
+\paragraph{Objetivo.} Desarrollar una MTM que reproduzca los principios de la Bombe, con una simulación
+abstracta de la Enigma como subautómata, para mostrar que esta tarea criptográfica cae dentro del modelo de
+Turing, e integrar la teoría formal con una implementación verificada.
+
+\paragraph{Contribuciones.}
+\begin{enumerate}[nosep]
+\item Definición formal de la MTM (sección~\ref{sec:def}) y de la Enigma con demostraciones de
+  reciprocidad y ausencia de puntos fijos (sección~\ref{sec:enigma}).
+\item Una MTM de 5 cintas con \QBombe estados, cuya $\delta$ se genera por programa a partir del
+  modelo matemático (secciones~\ref{sec:cintas} y~\ref{sec:impl}).
+\item Un simulador multicinta con verificación exacta de determinismo, composición de máquinas, trazas y
+  conversión a una sola cinta.
+\item Justificación teórica precisa: decidibilidad, jerarquía de Chomsky, equivalencia multicinta--una
+  cinta y complejidad (sección~\ref{sec:teoria}).
+\item Verificación: \PruebasNormales pruebas automáticas más \PruebasLentas pruebas largas, la
+  co-simulación de la máquina completa contra la referencia y tres casos de demostración medidos
+  (sección~\ref{sec:pruebas}).
+\end{enumerate}
+
+\paragraph{Decisiones que precisan el enunciado.} Al formalizar encontramos cinco puntos que conviene
+precisar, todos acordados por el equipo. (1)~La configuración inicial forma parte de la entrada, así que
+$\Sigma$ incluye los dígitos de rotor. (2)~La entrada es una sola palabra $x=\kappa_0\#c\#w$ escrita en T2,
+que la propia máquina reparte en las cintas. (3)~El archivo de la máquina admite el comodín \cod{*} como
+abreviatura formal de conjuntos de transiciones. (4)~La frase ``recursivamente enumerable pero no decidible
+en tiempo polinomial'' mezcla computabilidad y complejidad; la sección~\ref{sec:complejidad} la redacta con
+precisión. (5)~``La Bombe es Turing-equivalente'' se entiende como ``lo que computa la Bombe es computable
+por una MT'' (sección~\ref{sec:church}).

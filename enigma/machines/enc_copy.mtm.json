@@ -1,0 +1,43 @@
+{
+  "name": "enc_copy",
+  "k": 5,
+  "states": [
+    "enc_copy_q0",
+    "enc_copy_fin"
+  ],
+  "start": "enc_copy_q0",
+  "accept": [
+    "enc_copy_fin"
+  ],
+  "reject": [],
+  "blank": "_",
+  "description": "T3 ← T2 (carga la letra cifrada en el registro)",
+  "delta": [
+    {"q":"enc_copy_q0","read":["*","A","*","*","*"],"q2":"enc_copy_fin","write":["*","*","A","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","B","*","*","*"],"q2":"enc_copy_fin","write":["*","*","B","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","C","*","*","*"],"q2":"enc_copy_fin","write":["*","*","C","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","D","*","*","*"],"q2":"enc_copy_fin","write":["*","*","D","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","E","*","*","*"],"q2":"enc_copy_fin","write":["*","*","E","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","F","*","*","*"],"q2":"enc_copy_fin","write":["*","*","F","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","G","*","*","*"],"q2":"enc_copy_fin","write":["*","*","G","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","H","*","*","*"],"q2":"enc_copy_fin","write":["*","*","H","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","I","*","*","*"],"q2":"enc_copy_fin","write":["*","*","I","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","J","*","*","*"],"q2":"enc_copy_fin","write":["*","*","J","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","K","*","*","*"],"q2":"enc_copy_fin","write":["*","*","K","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","L","*","*","*"],"q2":"enc_copy_fin","write":["*","*","L","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","M","*","*","*"],"q2":"enc_copy_fin","write":["*","*","M","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","N","*","*","*"],"q2":"enc_copy_fin","write":["*","*","N","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","O","*","*","*"],"q2":"enc_copy_fin","write":["*","*","O","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","P","*","*","*"],"q2":"enc_copy_fin","write":["*","*","P","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","Q","*","*","*"],"q2":"enc_copy_fin","write":["*","*","Q","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","R","*","*","*"],"q2":"enc_copy_fin","write":["*","*","R","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","S","*","*","*"],"q2":"enc_copy_fin","write":["*","*","S","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","T","*","*","*"],"q2":"enc_copy_fin","write":["*","*","T","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","U","*","*","*"],"q2":"enc_copy_fin","write":["*","*","U","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","V","*","*","*"],"q2":"enc_copy_fin","write":["*","*","V","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","W","*","*","*"],"q2":"enc_copy_fin","write":["*","*","W","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","X","*","*","*"],"q2":"enc_copy_fin","write":["*","*","X","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","Y","*","*","*"],"q2":"enc_copy_fin","write":["*","*","Y","*","*"],"move":["S","S","S","S","S"]},
+    {"q":"enc_copy_q0","read":["*","Z","*","*","*"],"q2":"enc_copy_fin","write":["*","*","Z","*","*"],"move":["S","S","S","S","S"]}
+  ]
+}

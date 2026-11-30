@@ -1,0 +1,81 @@
+\section{Definición formal de la MTM}\label{sec:def}
+
+Seguimos la notación de Sipser~\cite{sipser} y Hopcroft, Motwani y Ullman~\cite{hmu}, extendida a $k$
+cintas.
+
+\begin{definicion}[Máquina de Turing multicinta]\label{def:mtm}
+Una MTM determinista de $k\ge 1$ cintas es una 7-tupla extendida
+\[
+M=(Q,\Sigma,\Gamma,\delta,q_0,A,R)
+\]
+donde $Q$ es un conjunto finito de estados; $\Sigma$ es el alfabeto de entrada, con
+$\blank\notin\Sigma$; $\Gamma\supseteq\Sigma\cup\{\blank\}$ es el alfabeto de cinta; $q_0\in Q$ es el
+estado inicial; $A=\{\qacc\}$ y $R=\{\qrej\}$ son los conjuntos de aceptación y rechazo, con
+$\qacc\ne\qrej$; y
+\[
+\delta : Q\times\Gamma^k \rightharpoonup Q\times\Gamma^k\times\{L,R,S\}^k
+\]
+es una función \emph{parcial}, indefinida en los estados de $A\cup R$. Una transición omitida equivale a
+rechazar (rechazo implícito).
+\end{definicion}
+
+\paragraph{Instancia de este proyecto.} $k=5$; $\Sigma=\{A,\dots,Z\}\cup\{1,\dots,5\}\cup\{\#,;\}$
+($|\Sigma|=33$); $\Gamma=\Sigma\cup\{a,\dots,z\}\cup\{\blank,\vdash,\dashv,\text{\ding{51}},\text{\ding{55}}\}$
+($|\Gamma|=64$). $Q=Q_{\mathrm{ctl}}\cup Q_{\mathrm{enc}}\cup Q_{\mathrm{bmb}}$, conjuntos disjuntos por
+prefijo de nombre (\cod{ctl\_}, \cod{enc\_}, \cod{bmb\_}), con $|Q|=\QBombe$; $q_0=$\,\cod{ctl\_load\_q0},
+$\qacc=$\,\cod{ctl\_acc}, $\qrej=$\,\cod{ctl\_rej}. Cada letra mayúscula representa un valor de $\Z_{26}$
+($A=0,\dots,Z=25$), de modo que el desplazamiento de un rotor es aritmética sobre letras.
+
+\begin{definicion}[Configuración instantánea]
+Una configuración es $C=(q,\,u_1,h_1,\,\dots,\,u_k,h_k)$ con $q\in Q$, $u_i:\Z\to\Gamma$ el contenido de la
+cinta $i$ (blanco salvo en un número finito de celdas) y $h_i\in\Z$ la posición de su cabezal. En la
+notación del Workpath, $(q,\,x_1{\uparrow}y_1,\dots,x_k{\uparrow}y_k)$ donde $x_i$ es lo que está a la
+izquierda del cabezal $i$ y $y_i$ empieza en la celda que este lee. Para una entrada $x\in\Sigma^*$ la
+configuración inicial $C_0(x)$ tiene $x$ en la cinta~2 a partir de la celda~0, las demás cintas en blanco y
+todos los cabezales en la celda~0.
+\end{definicion}
+
+\begin{definicion}[Relación de paso]
+$C\vdash_M C'$ si $q\notin A\cup R$,
+\[
+\delta(q,u_1(h_1),\dots,u_k(h_k))=(q',b_1,\dots,b_k,d_1,\dots,d_k)
+\]
+y $C'=(q',u'_1,h'_1,\dots,u'_k,h'_k)$ con $u'_i=u_i[h_i\mapsto b_i]$ y $h'_i=h_i+\Delta(d_i)$, donde
+$\Delta(L)=-1$, $\Delta(R)=+1$ y $\Delta(S)=0$. $\vdash_M^*$ es su cerradura reflexiva y transitiva.
+\end{definicion}
+
+\begin{definicion}[Lenguaje, decisión, tiempo y espacio]
+$L(M)=\{x\in\Sigma^* : C_0(x)\vdash_M^* C \text{ con estado } \qacc\}$. $M$ se \emph{detiene} en $x$ si
+desde $C_0(x)$ llega a $A\cup R$ o a una configuración sin transición definida. $M$ \emph{decide} $L$ si se
+detiene en toda entrada y $L(M)=L$. El tiempo $T_M(n)$ es el máximo número de pasos hasta detenerse sobre
+entradas de longitud $n$. El espacio $S_M(n)$ es el máximo número de celdas distintas visitadas,
+\textbf{sumando las $k$ cintas} (también reportamos el valor por cinta). Como cada cabezal se mueve a lo
+sumo una celda por paso, las celdas visitadas en cada cinta forman un intervalo.
+\end{definicion}
+
+\subsection{Notación compacta de $\delta$: comodines}
+
+Una transición que solo consulta una cinta tendría que repetirse para todas las combinaciones de símbolos
+de las otras cuatro: $64^4\approx1.68\times10^7$ copias. Por eso el formato \cod{.mtm.json} admite
+\emph{reglas} con el comodín \cod{*}.
+
+\begin{definicion}[Regla con comodines]
+Una regla es $(q,\,(a_1,\dots,a_k)) \mapsto (q',\,(b_1,\dots,b_k),\,(d_1,\dots,d_k))$ con
+$a_i,b_i\in\Gamma\cup\{*\}$. Denota el conjunto de transiciones
+$\delta(q,s_1,\dots,s_k)=(q',s'_1,\dots,s'_k,d_1,\dots,d_k)$ para toda tupla con $s_i=a_i$ si $a_i\ne*$ y
+$s_i\in\Gamma$ arbitrario si $a_i=*$; y $s'_i=b_i$ si $b_i\ne *$, $s'_i=s_i$ si $b_i=*$.
+\end{definicion}
+
+\begin{proposicion}\label{prop:det}
+Si para cada estado $q$ no existen dos reglas de $q$ que coincidan en todas las cintas donde ambas fijan
+símbolo, el conjunto de reglas define una función parcial $\delta$ (la máquina es determinista).
+\end{proposicion}
+\begin{proof}
+Dos reglas $r,r'$ de $q$ denotan transiciones con el mismo dominio $(q,s_1,\dots,s_k)$ si y solo si existe
+una tupla compatible con ambas, es decir, si para todo $i$ con $a_i\ne*$ y $a'_i\ne*$ se tiene $a_i=a'_i$.
+Si eso nunca ocurre, cada par $(q,s)$ recibe a lo sumo un valor.
+\end{proof}
+
+El simulador comprueba esta condición de forma \emph{exacta} al cargar cada máquina (sección~\ref{sec:impl}),
+y reporta dos tamaños: el número de reglas y $|\delta|$, el número de pares $(q,s)$ en que $\delta$ está
+definida tras expandir los comodines (tabla~\ref{tab:tamanos}).

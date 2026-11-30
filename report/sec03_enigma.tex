@@ -1,0 +1,105 @@
+\section{Modelo formal de la Enigma y propiedades demostradas}\label{sec:enigma}
+
+\subsection{Componentes}
+
+Identificamos las letras con $\Z_{26}$ y escribimos $\pi_d(x)=(x+d)\bmod 26$. Todas las composiciones se
+leen de derecha a izquierda.
+
+\begin{definicion}[Componentes de la Enigma~I]\label{def:enigma}
+\begin{itemize}[nosep]
+\item \textbf{Rotor} $i\in\{\mathrm{I},\dots,\mathrm{V}\}$: una permutación $\rho_i$ de $\Z_{26}$ y una
+  muesca $\nu_i\in\Z_{26}$. Con posición visible $p$ y anillo $r$, su desplazamiento efectivo es
+  $d=p-r$ y actúa como $\rho'_i=\pi_{-d}\circ\rho_i\circ\pi_{d}$.
+\item \textbf{Reflector} $U\in\{B,C\}$: una permutación con $U\circ U=\mathrm{id}$ y $U(x)\ne x$ para todo $x$.
+\item \textbf{Plugboard} $S$: producto de transposiciones disjuntas $(a_1\,b_1)\cdots(a_m\,b_m)$,
+  $0\le m\le 13$; las demás letras quedan fijas.
+\item \textbf{Configuración} $\kappa=(\text{orden }(L,M,R),\,U,\,(p_L,p_M,p_R),\,(r_L,r_M,r_R),\,S)$ y
+  \textbf{estado interno} $\sigma_t=(p_L,p_M,p_R)$, que cambia con cada letra.
+\end{itemize}
+Los cableados y muescas (I--V: \cod{EKMF\dots}/Q, \cod{AJDK\dots}/E, \cod{BDFH\dots}/V,
+\cod{ESOV\dots}/J, \cod{VZBR\dots}/Z; reflectores B y C) son los del Anexo~B del Workpath, que coinciden con
+los publicados por Crypto Museum~\cite{cryptomuseum}; su exactitud se comprueba además con una
+implementación independiente (sección~\ref{sec:pruebas}).
+\end{definicion}
+
+\begin{definicion}[Avance de rotores]\label{def:step}
+Antes de cifrar cada letra, $\sigma\mapsto\mathrm{step}(\sigma)$:
+el rotor derecho avanza siempre; el medio avanza si el derecho está en su muesca ($p_R=\nu_R$) \emph{o} si
+el propio medio está en su muesca ($p_M=\nu_M$, doble paso); el izquierdo avanza si $p_M=\nu_M$.
+\end{definicion}
+
+\begin{definicion}[Función de cifrado]
+Sea $\sigma_t=\mathrm{step}^t(\sigma_0)$ y sean $L_t,M_t,R_t$ los rotores en el instante $t$. La permutación
+del instante $t$ y el cifrado de $c=c_1\cdots c_n$ son
+\[
+E_t=S\circ R_t^{-1}\circ M_t^{-1}\circ L_t^{-1}\circ U\circ L_t\circ M_t\circ R_t\circ S,
+\qquad E_\kappa(c)=E_1(c_1)\,E_2(c_2)\cdots E_n(c_n).
+\]
+\end{definicion}
+
+\subsection{Propiedades}
+
+\begin{lema}\label{lem:inv}
+$S^{-1}=S$ y cada $\rho'_i$ es una biyección con inversa $\pi_{-d}\circ\rho_i^{-1}\circ\pi_d$.
+\end{lema}
+\begin{proof}
+Las transposiciones de $S$ son disjuntas, así que conmutan y cada una es su propia inversa:
+$S\circ S=\prod_j (a_j\,b_j)^2=\mathrm{id}$. Para el rotor,
+$(\pi_{-d}\rho_i^{-1}\pi_d)(\pi_{-d}\rho_i\pi_d)=\pi_{-d}\rho_i^{-1}\rho_i\pi_d=\pi_{-d}\pi_d=\mathrm{id}$.
+\end{proof}
+
+\begin{teorema}[Reciprocidad]\label{teo:recip}
+Para todo $t$, $E_t\circ E_t=\mathrm{id}$. En consecuencia, cifrar y descifrar son la misma operación:
+$E_\kappa(E_\kappa(x))=x$ para todo texto $x$.
+\end{teorema}
+\begin{proof}
+Sea $T_t=L_t\circ M_t\circ R_t\circ S$. Por el lema~\ref{lem:inv},
+$T_t^{-1}=S\circ R_t^{-1}\circ M_t^{-1}\circ L_t^{-1}$, así que $E_t=T_t^{-1}\circ U\circ T_t$. Entonces
+$E_t\circ E_t=T_t^{-1}\,U\,T_t\,T_t^{-1}\,U\,T_t=T_t^{-1}\,U\circ U\,T_t=T_t^{-1}T_t=\mathrm{id}$, porque $U$
+es involución. La sucesión $\sigma_1,\sigma_2,\dots$ depende solo de $\kappa$ y de $t$, no del texto, así que
+la letra $t$ se cifra y se descifra con la misma $E_t$.
+\end{proof}
+
+\begin{teorema}[Ninguna letra se cifra en sí misma]\label{teo:nofijo}
+Para todo $t$ y toda letra $x$, $E_t(x)\ne x$.
+\end{teorema}
+\begin{proof}
+Si $E_t(x)=x$ entonces $T_t^{-1}UT_t(x)=x$, es decir $U(T_t(x))=T_t(x)$: $T_t(x)$ sería punto fijo de $U$,
+lo cual contradice la definición del reflector.
+\end{proof}
+
+\begin{corolario}[Poda por no autocifrado]\label{cor:poda}
+Si el crib $w$ aparece en la posición $i$ del texto claro de $c$, entonces $c_{i+j}\ne w_j$ para todo $j$.
+Toda alineación con alguna coincidencia letra a letra entre crib y cifrado se puede descartar sin probar
+ninguna configuración.
+\end{corolario}
+
+\begin{observacion}[La Enigma con clave fija es un transductor finito]\label{obs:transductor}
+Para $\kappa$ fija, $c\mapsto E_\kappa(c)$ la calcula una máquina de Mealy cuyo estado es $\sigma_t$
+($26^3=17{,}576$ estados): conserva la longitud y cada letra de salida depende solo del estado y de la letra
+de entrada. La sucesión de estados es periódica con periodo $26\cdot25\cdot26=16{,}900$, menor que $26^3$
+porque el doble paso salta una posición del rotor medio en cada vuelta. Este periodo lo verificamos
+numéricamente para varios órdenes de rotores (prueba \cod{test\_periodo\_de\_posiciones}), pero no lo
+demostramos aquí.
+\end{observacion}
+
+\subsection{Tamaño del espacio de claves}
+
+\begin{table}[H]\centering\small
+\caption{Espacio de claves de la Enigma~I (cifras calculadas por \cod{report/gen\_tables.py}).}\label{tab:claves}
+\begin{tabular}{lrl}
+\toprule
+Componente & Valor & Cuenta\\\midrule
+Órdenes de rotores (3 de 5) & 60 & $5\cdot4\cdot3$\\
+Posiciones iniciales & 17,576 & $26^3$\\
+Plugboard con 10 cables & \PlugDiez & $26!/(6!\,10!\,2^{10})$\\
+Producto de los tres anteriores & $\KTotalSci$ & sin contar anillos\\
+Con anillos (factor efectivo hasta $26^2$) & $\approx\KAnillos$ & el anillo izquierdo no influye\\
+Lo que enumera la búsqueda básica (nivel F) & 1,054,560 & $60\cdot26^3$, plugboard conocido\\
+Lo que enumera el nivel M & 17,576 & orden, anillos y plugboard conocidos\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La cifra clásica $\approx1.59\times10^{20}$ es el producto de órdenes, posiciones y plugboard, sin anillos.
+La Bombe real (sección~\ref{sec:extras}) evita enumerar el plugboard: es su ventaja decisiva.

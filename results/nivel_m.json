@@ -1,0 +1,271 @@
+{
+  "_entorno": {
+    "python": "3.13.18",
+    "implementacion": "CPython",
+    "sistema": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "mensaje_claro": "ANXWETTERBERICHTXNORDSEEXREGEN",
+    "cifrado": "UJDHQLEUZUKNKYUCMECXGJUFLJCHVE",
+    "clave_real": "⊢253#B#QEV#BUL#AV;BS;CG;DL;FU⊣",
+    "kappa0": "⊢253#B#AAA#BUL#AV;BS;CG;DL;FU⊣"
+  },
+  "accept": {
+    "caso": "accept",
+    "descripcion": "Crib largo presente en el mensaje: la Bombe-MTM acepta con la clave real.",
+    "crib": "WETTERBERICHT",
+    "maquina": "bombe_main",
+    "estado": "accept",
+    "pasos": 96384171,
+    "segundos": 65.25,
+    "pasos_por_segundo": 1477191,
+    "celdas_por_cinta": [
+      30,
+      74,
+      32,
+      15,
+      66
+    ],
+    "celdas_total": 217,
+    "configuraciones_probadas": 10942,
+    "pasos_por_configuracion": 8809,
+    "alineaciones_permitidas": 12,
+    "alineaciones_totales": 18,
+    "registros": [
+      {
+        "t1": "⊢253#B#QEV#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 3
+      }
+    ],
+    "clave_real_encontrada": true,
+    "t5": "⊢AAQEW#QEV#AA#✓✓✗✓✓✗✓✓✗✓✗✓✓✗✓✓✗✓#✓253#B#QEV#BUL#AV;BS;CG;DL;FU#AD⊣",
+    "t3": "⊢ANXWETTERBERICHTXNORDSEEXREGEN⊣",
+    "coincide_con_referencia": true,
+    "segundos_referencia_python": 1.18
+  },
+  "falso": {
+    "caso": "falso",
+    "descripcion": "Crib de 3 letras: acepta una configuración equivocada (falso positivo).",
+    "crib": "REG",
+    "maquina": "bombe_main",
+    "estado": "accept",
+    "pasos": 2072239,
+    "segundos": 1.52,
+    "pasos_por_segundo": 1363136,
+    "celdas_por_cinta": [
+      30,
+      64,
+      32,
+      5,
+      76
+    ],
+    "celdas_total": 207,
+    "configuraciones_probadas": 233,
+    "pasos_por_configuracion": 8894,
+    "alineaciones_permitidas": 25,
+    "alineaciones_totales": 28,
+    "registros": [
+      {
+        "t1": "⊢253#B#AIY#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 4
+      }
+    ],
+    "clave_real_encontrada": false,
+    "t5": "⊢AAAIZ#AIY#AA#✓✓✓✓✓✗✓✓✓✓✓✓✓✓✓✓✗✓✗✓✓✓✓✓✓✓✓✓#✓253#B#AIY#BUL#AV;BS;CG;DL;FU#AE⊣",
+    "t3": "⊢XKNCREGGCVBMBWHBZHBAUYEUFBUVGJ⊣",
+    "coincide_con_referencia": true,
+    "segundos_referencia_python": 0.02
+  },
+  "reject": {
+    "caso": "reject",
+    "descripcion": "Crib ausente: recorre las 17,576 configuraciones y rechaza.",
+    "crib": "KEINEBESONDERENEREIGNISSE",
+    "maquina": "bombe_main",
+    "estado": "reject",
+    "pasos": 153406600,
+    "segundos": 111.21,
+    "pasos_por_segundo": 1379462,
+    "celdas_por_cinta": [
+      30,
+      86,
+      32,
+      27,
+      23
+    ],
+    "celdas_total": 198,
+    "configuraciones_probadas": 17576,
+    "pasos_por_configuracion": 8728,
+    "alineaciones_permitidas": 1,
+    "alineaciones_totales": 6,
+    "registros": [],
+    "clave_real_encontrada": false,
+    "t5": "⊢ABAAA#ZZZ#AA#✗✗✗✓✗✗#✗⊣",
+    "t3": "⊢ISBKJZYCCEPRBPZVRUATAPJXDYKMCD⊣",
+    "coincide_con_referencia": true,
+    "segundos_referencia_python": 1.98
+  },
+  "falso_exh": {
+    "caso": "falso_exh",
+    "descripcion": "Mismo crib corto en modo exhaustivo: cuenta todas las coincidencias.",
+    "crib": "REG",
+    "maquina": "bombe_main_exh",
+    "estado": "accept",
+    "pasos": 156425262,
+    "segundos": 116.62,
+    "pasos_por_segundo": 1341296,
+    "celdas_por_cinta": [
+      30,
+      64,
+      32,
+      5,
+      1132
+    ],
+    "celdas_total": 1263,
+    "configuraciones_probadas": 17576,
+    "pasos_por_configuracion": 8900,
+    "alineaciones_permitidas": 25,
+    "alineaciones_totales": 28,
+    "registros": [
+      {
+        "t1": "⊢253#B#AIY#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 4
+      },
+      {
+        "t1": "⊢253#B#BNO#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 10
+      },
+      {
+        "t1": "⊢253#B#CCZ#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 9
+      },
+      {
+        "t1": "⊢253#B#CGL#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 23
+      },
+      {
+        "t1": "⊢253#B#CGQ#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 27
+      },
+      {
+        "t1": "⊢253#B#CLX#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 6
+      },
+      {
+        "t1": "⊢253#B#ENL#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 23
+      },
+      {
+        "t1": "⊢253#B#EZX#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 26
+      },
+      {
+        "t1": "⊢253#B#FAX#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 26
+      },
+      {
+        "t1": "⊢253#B#FHF#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 22
+      },
+      {
+        "t1": "⊢253#B#FTA#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 8
+      },
+      {
+        "t1": "⊢253#B#GLQ#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 1
+      },
+      {
+        "t1": "⊢253#B#JHE#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 11
+      },
+      {
+        "t1": "⊢253#B#JTQ#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 27
+      },
+      {
+        "t1": "⊢253#B#JYN#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 22
+      },
+      {
+        "t1": "⊢253#B#KBL#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 11
+      },
+      {
+        "t1": "⊢253#B#LGO#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 10
+      },
+      {
+        "t1": "⊢253#B#LPL#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 23
+      },
+      {
+        "t1": "⊢253#B#MTT#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 12
+      },
+      {
+        "t1": "⊢253#B#NOE#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 20
+      },
+      {
+        "t1": "⊢253#B#OUU#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 4
+      },
+      {
+        "t1": "⊢253#B#PPU#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 25
+      },
+      {
+        "t1": "⊢253#B#PSN#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 13
+      },
+      {
+        "t1": "⊢253#B#QEV#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 25
+      },
+      {
+        "t1": "⊢253#B#QSR#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 19
+      },
+      {
+        "t1": "⊢253#B#REH#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 26
+      },
+      {
+        "t1": "⊢253#B#RSN#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 22
+      },
+      {
+        "t1": "⊢253#B#VKT#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 0
+      },
+      {
+        "t1": "⊢253#B#WCQ#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 27
+      },
+      {
+        "t1": "⊢253#B#WQQ#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 27
+      },
+      {
+        "t1": "⊢253#B#WRU#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 8
+      },
+      {
+        "t1": "⊢253#B#YIQ#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 27
+      },
+      {
+        "t1": "⊢253#B#ZJI#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 0
+      },
+      {
+        "t1": "⊢253#B#ZRN#BUL#AV;BS;CG;DL;FU⊣",
+        "alineacion": 15
+      }
+    ],
+    "clave_real_encontrada": false,
+    "t5": "⊢ABAAA#ZZZ#AA#✓✓✓✓✓✗✓✓✓✓✓✓✓✓✓✓✗✓✗✓✓✓✓✓✓✓✓✓#✓253#B#AIY#BUL#AV;BS;CG;DL;FU#AE✓253#B#BNO#BUL#AV;BS;CG;DL;FU#AK✓253#B#CCZ#BUL#AV;BS;CG;DL;FU#AJ✓253#B#CGL#BUL#AV;BS;CG;DL;FU#AX✓253#B#CGQ#BUL#AV;BS;CG;DL;FU#BB✓253#B#CLX#BUL#AV;BS;CG;DL;FU#AG✓253#B#ENL#BUL#AV;BS;CG;DL;FU#AX✓253#B#EZX#BUL#AV;BS;CG;DL;FU#BA✓253#B#FAX#BUL#AV;BS;CG;DL;FU#BA✓253#B#FHF#BUL#AV;BS;CG;DL;FU#AW✓253#B#FTA#BUL#AV;BS;CG;DL;FU#AI✓253#B#GLQ#BUL#AV;BS;CG;DL;FU#AB✓253#B#JHE#BUL#AV;BS;CG;DL;FU#AL✓253#B#JTQ#BUL#AV;BS;CG;DL;FU#BB✓253#B#JYN#BUL#AV;BS;CG;DL;FU#AW✓253#B#KBL#BUL#AV;BS;CG;DL;FU#AL✓253#B#LGO#BUL#AV;BS;CG;DL;FU#AK✓253#B#LPL#BUL#AV;BS;CG;DL;FU#AX✓253#B#MTT#BUL#AV;BS;CG;DL;FU#AM✓253#B#NOE#BUL#AV;BS;CG;DL;FU#AU✓253#B#OUU#BUL#AV;BS;CG;DL;FU#AE✓253#B#PPU#BUL#AV;BS;CG;DL;FU#AZ✓253#B#PSN#BUL#AV;BS;CG;DL;FU#AN✓253#B#QEV#BUL#AV;BS;CG;DL;FU#AZ✓253#B#QSR#BUL#AV;BS;CG;DL;FU#AT✓253#B#REH#BUL#AV;BS;CG;DL;FU#BA✓253#B#RSN#BUL#AV;BS;CG;DL;FU#AW✓253#B#VKT#BUL#AV;BS;CG;DL;FU#AA✓253#B#WCQ#BUL#AV;BS;CG;DL;FU#BB✓253#B#WQQ#BUL#AV;BS;CG;DL;FU#BB✓253#B#WRU#BUL#AV;BS;CG;DL;FU#AI✓253#B#YIQ#BUL#AV;BS;CG;DL;FU#BB✓253#B#ZJI#BUL#AV;BS;CG;DL;FU#AA✓253#B#ZRN#BUL#AV;BS;CG;DL;FU#AP⊣",
+    "t3": "⊢ISBKJZYCCEPRBPZVRUATAPJXDYKMCD⊣",
+    "coincide_con_referencia": true,
+    "segundos_referencia_python": 1.61,
+    "falsos_positivos": 33
+  }
+}

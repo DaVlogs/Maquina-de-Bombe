@@ -1,0 +1,9 @@
+# Ejecución
+jsonschema>=4.18
+numpy
+# Pruebas y estilo
+pytest>=7
+ruff
+black
+# Implementación independiente de Enigma para la prueba diferencial (opcional)
+py-enigma

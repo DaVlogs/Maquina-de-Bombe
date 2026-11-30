@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bombe-mtm/spec/mtm_schema.json",
+  "title": "Máquina de Turing multicinta (.mtm.json) — Contrato 1",
+  "description": "Formato serializado de una MTM determinista de k cintas. Reglas que JSON Schema no puede expresar (longitud de read/write/move = k, estados referenciados existentes, determinismo tras expandir comodines) las verifica engine/mtm.py y las pruebas de contrato.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "k",
+    "states",
+    "start",
+    "accept",
+    "reject",
+    "blank",
+    "delta"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^(enc|bmb|ctl)_[a-z0-9_]+$"
+    },
+    "k": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/state"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "start": {
+      "$ref": "#/$defs/state"
+    },
+    "accept": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/state"
+      },
+      "uniqueItems": true
+    },
+    "reject": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/state"
+      },
+      "uniqueItems": true
+    },
+    "blank": {
+      "const": "_"
+    },
+    "description": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "description": "Datos libres del generador (conteos, versión, parámetros)."
+    },
+    "delta": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "q",
+          "read",
+          "q2",
+          "write",
+          "move"
+        ],
+        "properties": {
+          "q": {
+            "type": "string",
+            "pattern": "^(enc_|bmb_|ctl_)[A-Za-z0-9_]+$"
+          },
+          "read": {
+            "type": "array",
+            "items": {
+              "description": "Símbolo de Γ o el comodín * (en read: cualquier símbolo de Γ; en write: deja el símbolo leído sin cambio). Se expresa como expresión regular equivalente a la enumeración de $defs.symbol ∪ {*}, por rendimiento.",
+              "type": "string",
+              "pattern": "^[ABCDEFGHIJKLMNOPQRSTUVWXYZ12345abcdefghijklmnopqrstuvwxyz#;_⊢⊣✓✗*]$"
+            },
+            "minItems": 1,
+            "maxItems": 6
+          },
+          "q2": {
+            "type": "string",
+            "pattern": "^(enc_|bmb_|ctl_)[A-Za-z0-9_]+$"
+          },
+          "write": {
+            "type": "array",
+            "items": {
+              "description": "Símbolo de Γ o el comodín * (en read: cualquier símbolo de Γ; en write: deja el símbolo leído sin cambio). Se expresa como expresión regular equivalente a la enumeración de $defs.symbol ∪ {*}, por rendimiento.",
+              "type": "string",
+              "pattern": "^[ABCDEFGHIJKLMNOPQRSTUVWXYZ12345abcdefghijklmnopqrstuvwxyz#;_⊢⊣✓✗*]$"
+            },
+            "minItems": 1,
+            "maxItems": 6
+          },
+          "move": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "L",
+                "R",
+                "S"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 6
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "state": {
+      "type": "string",
+      "pattern": "^(enc_|bmb_|ctl_)[A-Za-z0-9_]+$"
+    },
+    "symbol": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z",
+        "#",
+        ";",
+        "_",
+        "⊢",
+        "⊣",
+        "✓",
+        "✗"
+      ]
+    },
+    "move": {
+      "enum": [
+        "L",
+        "R",
+        "S"
+      ]
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "q",
+        "read",
+        "q2",
+        "write",
+        "move"
+      ],
+      "properties": {
+        "q": {
+          "$ref": "#/$defs/state"
+        },
+        "read": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pattern"
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "q2": {
+          "$ref": "#/$defs/state"
+        },
+        "write": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pattern"
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "move": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/move"
+          },
+          "minItems": 1,
+          "maxItems": 6
+        }
+      }
+    },
+    "pattern": {
+      "description": "Símbolo de Γ o el comodín * (en read: cualquier símbolo de Γ; en write: deja el símbolo leído sin cambio). Se expresa como expresión regular equivalente a la enumeración de $defs.symbol ∪ {*}, por rendimiento.",
+      "type": "string",
+      "pattern": "^[ABCDEFGHIJKLMNOPQRSTUVWXYZ12345abcdefghijklmnopqrstuvwxyz#;_⊢⊣✓✗*]$"
+    }
+  }
+}

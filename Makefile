@@ -1,28 +1,24 @@
-PYTHON ?= python3
+# Envoltura de tasks.py (en Windows sin make, usa directamente: python tasks.py <tarea>)
+PY ?= python
 CASE ?= accept
 
-.PHONY: setup lint format test demo trace report
+.PHONY: setup gen test test-lento demo trace medir report todo
 
 setup:
-	$(PYTHON) -m pip install --upgrade pip
-	$(PYTHON) -m pip install -e ".[dev]"
-
-lint:
-	ruff check .
-	black --check .
-
-format:
-	ruff check --fix .
-	black .
-
+	$(PY) tasks.py setup
+gen:
+	$(PY) tasks.py gen
 test:
-	pytest -v
-
+	$(PY) tasks.py test
+test-lento:
+	$(PY) tasks.py test-lento
 demo:
-	$(PYTHON) -m demo.cli --case $(CASE)
-
+	$(PY) tasks.py demo $(CASE)
 trace:
-	$(PYTHON) -m demo.cli --case $(CASE) --trace
-
+	$(PY) tasks.py trace $(CASE)
+medir:
+	$(PY) tasks.py medir
 report:
-	@echo "Compilación del reporte en report/main.tex (pendiente de A5/A6)"
+	$(PY) tasks.py report
+todo:
+	$(PY) tasks.py todo

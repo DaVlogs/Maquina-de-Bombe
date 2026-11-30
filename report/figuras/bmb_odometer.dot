@@ -1,0 +1,34 @@
+digraph "bmb_odometer" {
+  rankdir=LR; node [shape=circle, fontsize=10]; edge [fontsize=8];
+  __start [shape=point]; __start -> "bmb_odometer_q0";
+  "bmb_odometer_q0" [shape=circle];
+  "bmb_odometer_sig" [shape=doublecircle];
+  "bmb_odometer_agotado" [shape=doublecircle];
+  "bmb_odometer_ir_1" [shape=circle];
+  "bmb_odometer_ir_2" [shape=circle];
+  "bmb_odometer_ir_3" [shape=circle];
+  "bmb_odometer_ir_4" [shape=circle];
+  "bmb_odometer_ir_5" [shape=circle];
+  "bmb_odometer_ir_6" [shape=circle];
+  "bmb_odometer_ir_7" [shape=circle];
+  "bmb_odometer_ir_8" [shape=circle];
+  "bmb_odometer_inc" [shape=circle];
+  "bmb_odometer_h" [shape=circle];
+  "bmb_odometer_vuelta" [shape=circle];
+  "bmb_odometer_q0" -> "bmb_odometer_ir_1" [label="1:*/*,R"];
+  "bmb_odometer_ir_1" -> "bmb_odometer_ir_2" [label="1:*/*,R"];
+  "bmb_odometer_ir_2" -> "bmb_odometer_ir_3" [label="1:*/*,R"];
+  "bmb_odometer_ir_3" -> "bmb_odometer_ir_4" [label="1:*/*,R"];
+  "bmb_odometer_ir_4" -> "bmb_odometer_ir_5" [label="1:*/*,R"];
+  "bmb_odometer_ir_5" -> "bmb_odometer_ir_6" [label="1:*/*,R"];
+  "bmb_odometer_ir_6" -> "bmb_odometer_ir_7" [label="1:*/*,R"];
+  "bmb_odometer_ir_7" -> "bmb_odometer_ir_8" [label="1:*/*,R"];
+  "bmb_odometer_ir_8" -> "bmb_odometer_inc" [label="1:*/*,R"];
+  "bmb_odometer_inc" -> "bmb_odometer_h" [label="1:A/B,S\n1:B/C,S\n1:C/D,S\n(+22 reglas)"];
+  "bmb_odometer_inc" -> "bmb_odometer_inc" [label="1:Z/A,L"];
+  "bmb_odometer_inc" -> "bmb_odometer_vuelta" [label="1:#/*,S"];
+  "bmb_odometer_h" -> "bmb_odometer_h" [label="1:A/*,L\n1:B/*,L\n1:C/*,L\n(+31 reglas)"];
+  "bmb_odometer_h" -> "bmb_odometer_sig" [label="1:⊢/*,S"];
+  "bmb_odometer_vuelta" -> "bmb_odometer_vuelta" [label="1:A/*,L\n1:B/*,L\n1:C/*,L\n(+31 reglas)"];
+  "bmb_odometer_vuelta" -> "bmb_odometer_agotado" [label="1:⊢/*,S"];
+}

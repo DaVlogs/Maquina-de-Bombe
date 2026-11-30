@@ -1,0 +1,49 @@
+\section{Extras}\label{sec:extras}
+
+\subsection{Conversión a una sola cinta}
+
+Descrita en la sección~\ref{sec:multi} e implementada en \cod{engine/multi2single.py}. La tabla~\ref{tab:una}
+compara los pasos de la MTM ($t_k$) con los de la simulación de una cinta ($t_1$). En todos los casos el
+contenido de las pistas al terminar es idéntico al de las cintas.
+
+\input{generated/tab_una.tex}
+
+\subsection{Modo Bombe real: menú, hipótesis de clavija y tablero diagonal}
+
+La búsqueda de los niveles M y F supone el plugboard conocido. La Bombe de Turing y Welchman no lo enumera:
+busca \emph{contradicciones}. Nuestra simulación (\cod{bombe/menu.py}, \cod{bombe/diagonal\_board.py})
+funciona así:
+\begin{enumerate}[nosep]
+\item \textbf{Menú.} Del crib alineado se construye un grafo: las letras son nodos y cada par (letra del
+  crib $a$, letra del cifrado $b$) en la posición $t$ es una arista. Como $E_t=S\circ Z_t\circ S$, con
+  $Z_t$ la parte sin plugboard, cada arista impone $S(b)=Z_t(S(a))$, y eso no requiere conocer $S$.
+\item \textbf{Registros.} 676 nodos $(L,x)$, uno por hipótesis ``$S(L)=x$''. Cada arista $(a,b,t)$ conecta
+  $(a,x)$ con $(b,Z_t(x))$; el tablero diagonal de Welchman conecta $(L,x)$ con $(x,L)$, porque $S$ es
+  involución.
+\item \textbf{Hipótesis y contradicción.} Se energiza $(T,h)$ para la letra de prueba $T$. Si en el
+  registro $T$ se encienden los 26 cables, todas las hipótesis de esa posición son contradictorias. Si no,
+  hay una \emph{parada}: los candidatos se comprueban (ningún registro puede tener dos cables vivos) y dan
+  clavijas deducidas.
+\end{enumerate}
+
+\input{generated/tab_bomber.tex}
+
+Con un plugboard \emph{desconocido} de 10 cables (alrededor de $1.5\times10^{14}$ tableros posibles), la
+simulación prueba las 17,576 posiciones de un orden. Con un crib de 33 letras, cuyo menú tiene 11 ciclos
+independientes, produce una única parada, la verdadera, y deduce las clavijas \ClavijasDeducidas. Con 13
+letras (un solo ciclo y 5 componentes) aparecen 22 paradas falsas. La tabla~\ref{tab:bomber} cuantifica lo
+que ya sabían los criptoanalistas: el poder de la Bombe proviene de los ciclos del menú.
+
+\subsection{Rotores en un solo barrido}
+
+La variante \cod{enc\_rotorfus} reduce el descifrado de \PasosLetraComp a \PasosLetraFus pasos por letra
+($1.7\times$). Las dos variantes son equivalentes: se verificó por pruebas unitarias y co-simulación.
+
+\subsection{Lo que no se hizo}
+
+No implementamos la exportación a JFLAP ni la cinta T6 (alfabeto duplicado y tablas en cinta), que eran
+extras P2 ``solo si sobra tiempo''. La versión de 5 cintas cumple el enunciado; T6 solo cambiaría el número
+de transiciones, no la potencia del modelo. JFLAP admite máquinas multicinta, pero no los comodines de
+nuestro formato en la misma forma; una exportación tendría que limitarse a una versión miniatura.
+\pendiente{confirmar el número máximo de cintas que acepta la versión de JFLAP del curso si se decide
+hacer este extra.}

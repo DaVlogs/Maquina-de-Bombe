@@ -1,0 +1,99 @@
+\section{Diseño de cintas y flujo de la Bombe}\label{sec:cintas}
+
+\subsection{Entrada y contenido de las cintas}
+
+La entrada es una sola palabra $x=\kappa_0\#c\#w\in\Sigma^*$ escrita en T2, donde $\kappa_0$ son los cinco
+campos de la configuración inicial (orden de rotores, reflector, posiciones, anillos y plugboard), $c$ es el
+texto cifrado y $w$ el crib. La primera fase (\cod{ctl\_load}, $O(|x|)$ pasos) reparte la entrada en las
+cintas. La tabla~\ref{tab:cintas} muestra el contenido \emph{real} de cada cinta al aceptar en el caso de
+demostración (sección~\ref{sec:pruebas}).
+
+\begin{table}[H]\centering\small
+\caption{Contenido de las cintas al terminar el caso de aceptación (copiado de la ejecución).}\label{tab:cintas}
+\begin{tabular}{p{1.6cm}p{4.2cm}p{9.2cm}}
+\toprule
+Cinta & Función & Contenido final\\\midrule
+T1 & Configuración candidata & \ClaveReal\\
+T2 & Cifrado (solo lectura) & $\vdash\MsgCifrado\dashv$\\
+T3 & Descifrado tentativo & \TTresAcc\\
+T4 & Crib (solo lectura) & $\vdash$\texttt{WETTERBERICHT}$\dashv$\\
+T5 & Registro & \TCincoAcc\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{T1.} Formato fijo $\vdash$\cod{ROT\#REF\#POS\#ANI\#PLUG}$\dashv$: el rotor $i$ (0 izquierdo,
+1 medio, 2 derecho) está en la celda $1+i$, el reflector en la 5, las posiciones en $7+i$, los anillos en
+$11+i$ y el plugboard desde la 15. Como las celdas son fijas, cada subrutina llega a un campo con un número
+constante de movimientos, contados en el estado.
+
+\paragraph{T5.} Encabezado de celdas fijas $\vdash N_1\dots N_5\#S_1S_2S_3\#AL_1AL_2\#$, seguido de la
+\emph{máscara de poda} (un símbolo por alineación: \ding{51} permitida, \ding{55} descartada por el
+corolario~\ref{cor:poda}), un \# y los registros. $N$ cuenta en base 26 las configuraciones probadas
+($AAAAA=0$, hasta $26^5-1>1{,}054{,}560$); $S$ guarda la posición inicial de la candidata actual; un
+registro es \ding{51}\cod{ROT\#REF\#POS\#ANI\#PLUG\#AL}, con $AL$ la alineación en base 26. Si se agota el
+espacio, T5 termina en \ding{55}$\dashv$. Los pasos y las celdas no se escriben en cinta: los mide el
+simulador. Escribirlos con $\delta$ obligaría a incrementar un contador en cada transición.
+
+\subsection{Flujo de control}
+
+\begin{figure}[H]\centering
+\includegraphics[height=0.62\textheight,width=\linewidth,keepaspectratio]{figuras/flujo_bombe.pdf}
+\caption{Flujo de la Bombe-MTM. Cada caja es una submáquina; las flechas son la identificación del estado de
+salida de una con el estado inicial de la siguiente (sección~\ref{sec:impl}). Diagrama generado desde el
+código.}\label{fig:flujo}
+\end{figure}
+
+El flujo de la figura~\ref{fig:flujo} implementa exactamente el del enunciado:
+\begin{enumerate}[nosep]
+\item \textbf{Leer la configuración de T1.} \cod{bmb\_save} guarda la posición inicial en $S$ y hace $N\gets N+1$.
+\item \textbf{Descifrar T2 hacia T3.} \cod{bmb\_decrypt} ejecuta \cod{enc\_letter} mientras T2 lea una
+  letra. Cada letra hace avanzar los rotores en T1: es el estado interno de la Enigma.
+  \cod{bmb\_restore} devuelve la posición inicial a T1.
+\item \textbf{Comparar T3 con T4.} \cod{bmb\_crib} recorre la máscara de T5; en cada alineación
+  \ding{51} compara letra por letra y, si falla, regresa T2, T3 y T4 juntos y avanza una celda.
+\item \textbf{Si coincide, aceptar.} \cod{bmb\_record} escribe el registro y la máquina pasa a $\qacc$.
+\item \textbf{Si no, la siguiente configuración.} \cod{bmb\_odometer} incrementa las posiciones de T1 en
+  base 26.
+\item \textbf{Si se agota el espacio, rechazar.} \cod{bmb\_final} escribe \ding{55} y la máquina pasa a $\qrej$.
+\end{enumerate}
+Además hay un \emph{modo exhaustivo} (\cod{bombe\_main\_exh}) que registra todas las coincidencias y acepta
+al final si hubo al menos una; sirve para contar falsos positivos. La opción \cod{bombe\_main\_ord} hace que
+el odómetro recorra también los 60 órdenes de rotores.
+
+\subsection{La Enigma como subautómata}
+
+La idea central del diseño es usar como \textbf{registro} la celda de T3 bajo su cabezal: ahí viaja la
+letra por la ruta de la señal y cada subrutina la lee y la reescribe. La aritmética módulo 26 se hace con
+tablas en el control finito: una regla por cada combinación de símbolos leídos. Por ejemplo, la regla
+``en el estado $d$, si T3 lee $x$, escribir $x+d$'' implementa $\pi_d$ en un paso (26 estados $\times$ 26
+letras $=676$ reglas). Las subrutinas, todas de 5 cintas, entran y salen con T1 en la celda~0:
+
+\begin{itemize}[nosep]
+\item \cod{enc\_shift\_\{fwd,back\}\_\{l,m,r\}}: lee la posición (la guarda en el estado), lee el anillo
+  (el estado pasa a guardar $d=p-r$) y aplica $T3\gets T3\pm d$. Hace $22+2i$ pasos, constante.
+\item \cod{enc\_perm\_\{fwd,back\}\_\{l,m,r\}}: lee el dígito del rotor y aplica $\rho$ o $\rho^{-1}$
+  ($5\times26$ reglas).
+\item \cod{enc\_rotor\_*}: $\rho'=\pi_{-d}\circ\rho\circ\pi_d$ como \emph{composición} de las dos
+  anteriores. \cod{enc\_rotorfus\_*} calcula la misma función en un solo barrido: guarda $d$ en el estado
+  y aplica $\rho(x+d)-d$ con una regla por $(d,\text{rotor},x)$.
+\item \cod{enc\_reflect} aplica $U$ según la letra de la celda~5. \cod{enc\_plug} recorre los pares del
+  plugboard con los estados $A$, $M$, $N$, $G$, $S$ (detalle en el código).
+\item \cod{enc\_step}: lee los rotores medio y derecho, guarda sus muescas en el estado, lee las posiciones
+  y aplica la regla de la definición~\ref{def:step}.
+\item \cod{enc\_letter}: \cod{copia}, \cod{avance}, $S$, $R$, $M$, $L$, $U$, $L^{-1}$, $M^{-1}$, $R^{-1}$,
+  $S$ y avanzar T2 y T3, compuestas con \cod{sequence} (figura~\ref{fig:letter}).
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.36\textwidth]{figuras/enc_letter_bloques.pdf}\hfill
+\includegraphics[width=0.6\textwidth]{figuras/enc_reflect.pdf}
+\caption{Izquierda: bloques de \cod{enc\_letter} (\QLetter estados, \ReglasLetter reglas). Derecha:
+diagrama de estados de \cod{enc\_reflect}, en el que las 52 reglas entre los mismos dos estados se agrupan.
+Ambos se generan desde el JSON.}\label{fig:letter}
+\end{figure}
+
+Las dos variantes de \cod{enc\_letter} calculan la misma función: lo comprueban las pruebas unitarias y la
+co-simulación. La variante de un barrido usa \PasosLetraFus pasos por letra sin plugboard y la compuesta
+\PasosLetraComp (tabla~\ref{tab:subrutinas}). La Bombe-MTM usa la de un barrido, como pide la regla de
+calidad~7: optimizar antes de recortar alcance.
