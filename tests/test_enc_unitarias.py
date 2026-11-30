@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import itertools
 import random
-from functools import lru_cache
+from functools import cache
 
 import pytest
 
@@ -31,7 +31,7 @@ from tests.test_enigma_propiedades import config_aleatoria
 RNG_SEED = 777
 
 
-@lru_cache(maxsize=None)
+@cache
 def maquina(nombre: str, *args) -> MTM:
     return MTM(getattr(gen, nombre)(*args))
 
@@ -154,7 +154,9 @@ def test_step_todos_los_ordenes_aleatorio() -> None:
     for orden in itertools.permutations("12345", 3):
         for _ in range(100):
             cfg = config_aleatoria(rng)
-            cfg = EnigmaConfig("".join(orden), cfg.reflector, cfg.positions, cfg.rings, cfg.plugboard)
+            cfg = EnigmaConfig(
+                "".join(orden), cfg.reflector, cfg.positions, cfg.rings, cfg.plugboard
+            )
             res = ejecutar(m, cfg, "A")
             nuevo = cfg.with_positions(step(cfg.rotors, initial_positions(cfg)))
             assert res.tape(0) == nuevo.to_t1()

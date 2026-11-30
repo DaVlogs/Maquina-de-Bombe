@@ -8,9 +8,8 @@
 
 from __future__ import annotations
 
-import itertools
 import random
-from functools import lru_cache
+from functools import cache
 
 import pytest
 
@@ -30,7 +29,7 @@ from spec.alphabet import UPPER
 from tests.test_enigma_propiedades import config_aleatoria
 
 
-@lru_cache(maxsize=None)
+@cache
 def decrypt_machine(fused: bool) -> MTM:
     return MTM(gb.bmb_decrypt(fused))
 
@@ -135,8 +134,10 @@ def test_bombe_completa_rechazo_hasta_agotar() -> None:
     rng = random.Random(77)
     for _ in range(5):
         cfg0, c, crib = caso(rng, 0, 8, presente=False)
-        cfg0 = EnigmaConfig(cfg0.rotors, cfg0.reflector, "ZY" + rng.choice(UPPER), cfg0.rings, cfg0.plugboard)
-        r, ref = comparar(cfg0, c, crib, "bombe_main")
+        cfg0 = EnigmaConfig(
+            cfg0.rotors, cfg0.reflector, "ZY" + rng.choice(UPPER), cfg0.rings, cfg0.plugboard
+        )
+        r, _ref = comparar(cfg0, c, crib, "bombe_main")
         assert r.status == "reject" and r.t5.endswith("✗⊣")
 
 
@@ -146,8 +147,10 @@ def test_bombe_completa_modo_exhaustivo_cuenta_falsos_positivos() -> None:
     total = 0
     for _ in range(4):
         cfg0, c, crib = caso(rng, 0, 2)
-        cfg0 = EnigmaConfig(cfg0.rotors, cfg0.reflector, "ZW" + rng.choice(UPPER), cfg0.rings, cfg0.plugboard)
-        r, ref = comparar(cfg0, c, crib, "bombe_main_exh", exhaustive=True)
+        cfg0 = EnigmaConfig(
+            cfg0.rotors, cfg0.reflector, "ZW" + rng.choice(UPPER), cfg0.rings, cfg0.plugboard
+        )
+        _r, ref = comparar(cfg0, c, crib, "bombe_main_exh", exhaustive=True)
         total += len(ref.records)
     assert total > 0  # hubo coincidencias registradas y la MTM las reprodujo todas
 

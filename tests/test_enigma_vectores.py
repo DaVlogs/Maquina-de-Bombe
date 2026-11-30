@@ -26,9 +26,17 @@ def test_doble_paso_adu() -> None:
     ("rotores", "inicio", "esperado"),
     [
         ("123", "AAU", ["AAV", "ABW"]),  # derecho III llega a V y arrastra al medio
-        ("123", "AEA", ["BFB", "BFC"]),  # medio II en su muesca E: doble paso sin arrastre del derecho
+        (
+            "123",
+            "AEA",
+            ["BFB", "BFC"],
+        ),  # medio II en su muesca E: doble paso sin arrastre del derecho
         ("231", "AAQ", ["ABR", "ABS"]),  # derecho I en su muesca Q: arrastra al medio
-        ("145", "AJZ", ["BKA", "BKB"]),  # medio IV en J y derecho V en Z: el medio avanza solo una vez
+        (
+            "145",
+            "AJZ",
+            ["BKA", "BKB"],
+        ),  # medio IV en J y derecho V en Z: el medio avanza solo una vez
     ],
 )
 def test_avance_casos_de_borde(rotores: str, inicio: str, esperado: list[str]) -> None:
@@ -54,14 +62,14 @@ def test_mensaje_historico_barbarossa_parte_1() -> None:
     anillos BUL, plugboard AV BS CG DL FU HZ IN KM OW RX. Indicador: posición
     básica WXC, clave de mensaje cifrada KCH. Se omite la Kenngruppe (5 letras).
     """
-    sheet = dict(
-        rotors="245",
-        reflector="B",
-        rings="BUL",
-        plugboard=tuple(
-            (p[0], p[1]) for p in "AV BS CG DL FU HZ IN KM OW RX".split()
+    sheet = {
+        "rotors": "245",
+        "reflector": "B",
+        "rings": "BUL",
+        "plugboard": tuple(
+            (p[0], p[1]) for p in ["AV", "BS", "CG", "DL", "FU", "HZ", "IN", "KM", "OW", "RX"]
         ),
-    )
+    }
     msg_key = encrypt("KCH", EnigmaConfig(positions="WXC", **sheet))
     cifrado = (
         "RFUGZ EDPUD NRGYS ZRCXN UYTPO MRMBO FKTBZ REZKM LXLVE FGUEY SIOZV "

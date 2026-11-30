@@ -19,7 +19,13 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NOMBRES = ["T1 configuración", "T2 cifrado     ", "T3 descifrado  ", "T4 crib        ", "T5 registro    "]
+NOMBRES = [
+    "T1 configuración",
+    "T2 cifrado     ",
+    "T3 descifrado  ",
+    "T4 crib        ",
+    "T5 registro    ",
+]
 
 
 def _utf8() -> None:
@@ -58,7 +64,9 @@ def cmd_caso(args) -> None:
         for i in range(5):
             print(f"   {NOMBRES[i]} {_ventana(tapes[i], heads[i], args.radio)}")
 
-    r = run_bombe_mtm(KAPPA0, CIFRADO, caso.crib, variant=caso.variante, observer=ver, every=args.cada)
+    r = run_bombe_mtm(
+        KAPPA0, CIFRADO, caso.crib, variant=caso.variante, observer=ver, every=args.cada
+    )
     print("\n══ RESULTADO ══")
     print(f"  estado final: {'ACEPTA' if r.status == 'accept' else 'RECHAZA'}")
     print(f"  pasos T_M: {r.steps:,}   tiempo: {r.seconds:.1f} s   celdas por cinta S_M: {r.cells}")
@@ -73,7 +81,9 @@ def cmd_caso(args) -> None:
     if r.status == "accept" and not caso.exhaustivo:
         print(f"  T3 (descifrado con esa clave): {r.t3}")
         print(f"  texto claro real:               ⊢{TEXTO_CLARO}⊣")
-    ok = r.t5 == expected_t5(search_reference(KAPPA0, CIFRADO, caso.crib, exhaustive=caso.exhaustivo))
+    ok = r.t5 == expected_t5(
+        search_reference(KAPPA0, CIFRADO, caso.crib, exhaustive=caso.exhaustivo)
+    )
     print(f"  coincide con la búsqueda de referencia en Python: {'sí' if ok else 'NO'}")
 
 
@@ -106,8 +116,10 @@ def cmd_rapido(args) -> None:
     t = time.perf_counter()
     r = search_fast(cfg0, CIFRADO, args.crib, orders=True, exhaustive=args.exhaustivo)
     dt = time.perf_counter() - t
-    print(f"nivel F (60 órdenes × 17,576 posiciones), crib {args.crib}: {r.status}, "
-          f"{r.tried:,} configuraciones en {dt:.2f} s")
+    print(
+        f"nivel F (60 órdenes × 17,576 posiciones), crib {args.crib}: {r.status}, "
+        f"{r.tried:,} configuraciones en {dt:.2f} s"
+    )
     for t1, al in r.records[:10]:
         print(f"  ✓ {t1} alineación {al} {'(clave real)' if t1 == CLAVE_REAL.to_t1() else ''}")
     if len(r.records) > 10:
@@ -119,21 +131,27 @@ def cmd_bombe(args) -> None:
     from bombe.menu import build_menu
     from enigma.enigma_ref import EnigmaConfig, encrypt
 
-    plugs = tuple(tuple(p) for p in "AV BS CG DL FU HZ IN KM OW RX".split())
+    plugs = tuple(tuple(p) for p in ["AV", "BS", "CG", "DL", "FU", "HZ", "IN", "KM", "OW", "RX"])
     clave = EnigmaConfig("253", "B", "QEV", "BUL", plugs)
     claro = "WETTERBERICHTFUERDIEDEUTSCHEBUCHTXKEINEBESONDERENEREIGNISSE"
     c = encrypt(claro, clave)
     crib = claro[: args.largo]
-    print(f"Plugboard DESCONOCIDO (10 cables). Orden II-V-III, anillos BUL conocidos.\ncifrado: {c}\ncrib: {crib}")
+    print(
+        f"Plugboard DESCONOCIDO (10 cables). Orden II-V-III, anillos BUL conocidos.\ncifrado: {c}\ncrib: {crib}"
+    )
     menu = build_menu(c, crib, 0)
     print(menu.describe())
     r = run_bombe(clave, c, crib, menu, true_key=clave)
-    print(f"{r.positions_tested:,} posiciones en {r.seconds:.1f} s; paradas: {len(r.stops)} "
-          f"(verdaderas {sum(s.true_stop for s in r.stops)}, falsas {r.false_stops})")
+    print(
+        f"{r.positions_tested:,} posiciones en {r.seconds:.1f} s; paradas: {len(r.stops)} "
+        f"(verdaderas {sum(s.true_stop for s in r.stops)}, falsas {r.false_stops})"
+    )
     for s in r.stops[:8]:
         pares = sorted({tuple(sorted(p)) for p in s.steckers.items() if p[0] != p[1]})
-        print(f"  parada {s.position}  {'VERDADERA' if s.true_stop else 'falsa'}  clavijas: "
-              + " ".join(a + b for a, b in pares))
+        print(
+            f"  parada {s.position}  {'VERDADERA' if s.true_stop else 'falsa'}  clavijas: "
+            + " ".join(a + b for a, b in pares)
+        )
 
 
 def cmd_info(args) -> None:

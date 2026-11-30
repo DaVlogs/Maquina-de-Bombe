@@ -3,11 +3,11 @@ modo Bombe real; y la prueba de sistema completa del nivel M (lenta)."""
 
 from __future__ import annotations
 
+import itertools
 import random
 
 import pytest
 
-from bombe import gen_bombe_mtm as gb
 from bombe.bombe import expected_t5, run_bombe_mtm, search_reference
 from bombe.diagonal_board import run_bombe
 from bombe.fast import search_fast
@@ -15,7 +15,7 @@ from bombe.menu import best_alignment, build_menu
 from engine.builder import T1, Builder
 from engine.examples import ejemplo_wcw
 from engine.mtm import MTM
-from engine.multi2single import SingleTapeTM, compare
+from engine.multi2single import compare
 from enigma import gen_enigma_mtm as ge
 from enigma.enigma_ref import EnigmaConfig, encrypt
 from spec.alphabet import UPPER
@@ -57,7 +57,7 @@ def test_factor_cuadratico_en_wcw() -> None:
     for n in (16, 32, 64):
         w = "A" * n
         pasos.append(compare(wcw, [f"{w}#{w}", "", "", "", ""])["pasos_1"])
-    for a, b in zip(pasos, pasos[1:]):
+    for a, b in itertools.pairwise(pasos):
         assert 3.5 < b / a < 4.5
 
 
@@ -71,13 +71,23 @@ def test_fast_igual_a_referencia_aleatorio() -> None:
         plano = "".join(rng.choices(UPPER, k=rng.randint(5, 25)))
         i = rng.randrange(len(plano) - 2)
         crib = plano[i : i + rng.randint(1, 4)]
-        cfg0 = EnigmaConfig(verdad.rotors, verdad.reflector, "".join(rng.choices(UPPER, k=3)),
-                            verdad.rings, verdad.plugboard)
+        cfg0 = EnigmaConfig(
+            verdad.rotors,
+            verdad.reflector,
+            "".join(rng.choices(UPPER, k=3)),
+            verdad.rings,
+            verdad.plugboard,
+        )
         c = encrypt(plano, verdad)
         for exh in (False, True):
             a = search_reference(cfg0, c, crib, exhaustive=exh)
             b = search_fast(cfg0, c, crib, exhaustive=exh)
-            assert (a.status, a.tried, a.records, a.last_plain) == (b.status, b.tried, b.records, b.last_plain)
+            assert (a.status, a.tried, a.records, a.last_plain) == (
+                b.status,
+                b.tried,
+                b.records,
+                b.last_plain,
+            )
 
 
 def test_fast_igual_a_la_mtm_cruzando_ordenes() -> None:
@@ -92,7 +102,7 @@ def test_fast_igual_a_la_mtm_cruzando_ordenes() -> None:
 
 # --- Modo Bombe real ---------------------------------------------------------------
 
-PLUGS10 = tuple(tuple(p) for p in "AV BS CG DL FU HZ IN KM OW RX".split())
+PLUGS10 = tuple(tuple(p) for p in ["AV", "BS", "CG", "DL", "FU", "HZ", "IN", "KM", "OW", "RX"])
 CLAVE = EnigmaConfig("253", "B", "QEV", "BUL", PLUGS10)
 CLARO = "WETTERBERICHTFUERDIEDEUTSCHEBUCHTXKEINEBESONDERENEREIGNISSE"
 
@@ -100,7 +110,10 @@ CLARO = "WETTERBERICHTFUERDIEDEUTSCHEBUCHTXKEINEBESONDERENEREIGNISSE"
 def test_menu_cuenta_ciclos() -> None:
     c = encrypt(CLARO, CLAVE)
     menu = build_menu(c, CLARO[:33], 0)
-    assert len(menu.edges) == 33 and menu.cycles == len(menu.edges) - len(menu.letters) + menu.components
+    assert (
+        len(menu.edges) == 33
+        and menu.cycles == len(menu.edges) - len(menu.letters) + menu.components
+    )
     with pytest.raises(ValueError):
         build_menu("AB", "AX", 0)  # A→A: alineación imposible
 
@@ -117,7 +130,7 @@ def test_bombe_real_encuentra_posicion_y_clavijas_sin_enumerar_plugboard() -> No
 
 def test_best_alignment_respeta_la_poda() -> None:
     c = encrypt(CLARO, CLAVE)
-    i, menu = best_alignment(c, "WETTERBERICHT")
+    i, _menu = best_alignment(c, "WETTERBERICHT")
     assert all(c[i + j] != "WETTERBERICHT"[j] for j in range(13))
 
 

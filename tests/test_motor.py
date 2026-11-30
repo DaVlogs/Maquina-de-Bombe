@@ -79,7 +79,15 @@ def maquina_minima(**cambios) -> dict:
         "accept": ["ctl_f"],
         "reject": [],
         "blank": "_",
-        "delta": [{"q": "ctl_q", "read": ["A", "*"], "q2": "ctl_f", "write": ["*", "*"], "move": ["R", "S"]}],
+        "delta": [
+            {
+                "q": "ctl_q",
+                "read": ["A", "*"],
+                "q2": "ctl_f",
+                "write": ["*", "*"],
+                "move": ["R", "S"],
+            }
+        ],
     }
     d.update(cambios)
     return d
@@ -134,7 +142,9 @@ def test_errores_de_validacion(cambio: dict, mensaje: str) -> None:
 
 def test_estado_de_paro_sin_transiciones() -> None:
     d = maquina_minima()
-    d["delta"].append({"q": "ctl_f", "read": ["*", "*"], "q2": "ctl_f", "write": ["*", "*"], "move": ["S", "S"]})
+    d["delta"].append(
+        {"q": "ctl_f", "read": ["*", "*"], "q2": "ctl_f", "write": ["*", "*"], "move": ["S", "S"]}
+    )
     with pytest.raises(MTMError, match="paro"):
         MTM(d)
 

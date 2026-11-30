@@ -16,8 +16,8 @@ from types import ModuleType
 import pytest
 
 from enigma.enigma_ref import EnigmaConfig, encrypt, position_trace
-from tests.test_enigma_propiedades import SEMILLA, config_aleatoria
 from spec.alphabet import UPPER
+from tests.test_enigma_propiedades import SEMILLA, config_aleatoria
 
 ROMANOS = {"1": "I", "2": "II", "3": "III", "4": "IV", "5": "V"}
 

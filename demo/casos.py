@@ -15,7 +15,7 @@ from dataclasses import dataclass
 
 from enigma.enigma_ref import EnigmaConfig, encrypt
 
-PLUGS = tuple(tuple(p) for p in "AV BS CG DL FU".split())
+PLUGS = tuple(tuple(p) for p in ["AV", "BS", "CG", "DL", "FU"])
 CLAVE_REAL = EnigmaConfig("253", "B", "QEV", "BUL", PLUGS)
 TEXTO_CLARO = "ANXWETTERBERICHTXNORDSEEXREGEN"  # 30 letras
 CIFRADO = encrypt(TEXTO_CLARO, CLAVE_REAL)
@@ -35,19 +35,31 @@ class Caso:
 
 CASOS = {
     "accept": Caso(
-        "accept", "WETTERBERICHT", "bombe_main", False,
+        "accept",
+        "WETTERBERICHT",
+        "bombe_main",
+        False,
         "Crib largo presente en el mensaje: la Bombe-MTM acepta con la clave real.",
     ),
     "reject": Caso(
-        "reject", "KEINEBESONDERENEREIGNISSE", "bombe_main", False,
+        "reject",
+        "KEINEBESONDERENEREIGNISSE",
+        "bombe_main",
+        False,
         "Crib ausente: recorre las 17,576 configuraciones y rechaza.",
     ),
     "falso": Caso(
-        "falso", "REG", "bombe_main", False,
+        "falso",
+        "REG",
+        "bombe_main",
+        False,
         "Crib de 3 letras: acepta una configuración equivocada (falso positivo).",
     ),
     "falso_exh": Caso(
-        "falso_exh", "REG", "bombe_main_exh", True,
+        "falso_exh",
+        "REG",
+        "bombe_main_exh",
+        True,
         "Mismo crib corto en modo exhaustivo: cuenta todas las coincidencias.",
     ),
 }
